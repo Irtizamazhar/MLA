@@ -15,19 +15,16 @@ export type NavItem = {
 
 export const NAV_ITEMS: NavItem[] = [
   { label: "Home", href: "/", ready: true },
-  { label: "About", href: "/about", ready: true },
   { label: "Team", href: "/team", ready: false },
   { label: "Portfolio", href: "/portfolio", ready: false },
   { label: "Library", href: "/library", ready: true },
   { label: "Gallery", href: "/gallery", ready: false },
   { label: "Blogs", href: "/blogs", ready: false },
   { label: "FAQ", href: "/faq", ready: true },
-   { label: "Student", href: "/student", ready: true },
   { label: "Contact", href: "/contact", ready: true },
 ];
 
 export const FOOTER_LINKS: NavItem[] = [
-  { label: "About", href: "/about", ready: true },
   { label: "Team", href: "/team", ready: false },
   { label: "Services", href: "#expertise", ready: true },
   { label: "Library", href: "/library", ready: true },

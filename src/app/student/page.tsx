@@ -1,13 +1,8 @@
-import { cookies } from "next/headers";
-
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
-import { CourseGrid } from "@/components/ui/CourseGrid";
 import { CursorGlow } from "@/components/ui/CursorGlow";
-import { PortalActions } from "@/components/ui/PortalActions";
 import { ScrollProgress } from "@/components/ui/ScrollProgress";
 import { StudentPortal } from "@/components/ui/StudentPortal";
-import { SESSION_COOKIE, readSessionToken } from "@/lib/portal-auth";
 
 export const metadata = {
   title: "Student Portal — MLA Advocates",
@@ -15,24 +10,7 @@ export const metadata = {
     "Course programme and chambers material for students and interns at MLA Advocates.",
 };
 
-export default async function StudentPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ error?: string }>;
-}) {
-  const { error } = await searchParams;
-
-  const store = await cookies();
-  const token = store.get(SESSION_COOKIE)?.value ?? "";
-
-  let email: string | null = null;
-  try {
-    email = readSessionToken(token);
-  } catch {
-    // A missing or malformed secret means nobody is signed in; the gate shows.
-    email = null;
-  }
-
+export default function StudentPage() {
   return (
     <>
       <ScrollProgress />
@@ -57,27 +35,12 @@ export default async function StudentPage({
               actually practised. Interns carry additional obligations alongside the course
               work.
             </p>
-            {!email && <PortalActions linkExpired={error === "link"} />}
           </div>
         </section>
 
-        {!email && (
-          <section className="shell !mx-auto mt-14 w-full max-w-[76rem] sm:mt-16">
-            <h2 className="font-display text-2xl text-ink-strong sm:text-[1.75rem]">
-              Course Programme
-            </h2>
-            <div className="mt-3 h-px w-8 bg-[var(--gold)]/50" />
-            <div className="mt-8">
-              <CourseGrid />
-            </div>
-          </section>
-        )}
-
-        {email && (
-          <section className="shell !mx-auto mt-14 w-full max-w-[76rem] sm:mt-16">
-            <StudentPortal email={email} />
-          </section>
-        )}
+        <section className="shell !mx-auto mt-14 w-full max-w-[76rem] sm:mt-16">
+          <StudentPortal />
+        </section>
       </main>
 
       <Footer />
