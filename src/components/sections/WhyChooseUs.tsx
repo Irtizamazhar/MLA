@@ -24,7 +24,7 @@ export function WhyChooseUs() {
   const fill = useSpring(scrollYProgress, { stiffness: 70, damping: 26, restDelta: 0.001 });
 
   return (
-    <section className="relative overflow-hidden py-28 lg:py-36">
+    <section className="relative overflow-hidden py-12 sm:py-14 lg:py-16">
       <div
         aria-hidden
         className="pointer-events-none absolute left-1/2 top-1/3 h-[36rem] w-[36rem] -translate-x-1/2 rounded-full blur-[150px] opacity-40"
@@ -56,7 +56,7 @@ export function WhyChooseUs() {
           description="Four commitments that shape how every file is opened, argued, and closed."
         />
 
-        <ul ref={track} className="relative mt-20 flex flex-col gap-14 lg:gap-20">
+        <ul ref={track} className="relative mt-10 flex flex-col gap-8 sm:mt-12 sm:gap-10 lg:gap-12">
           {/* Spine */}
           <span
             aria-hidden
@@ -86,12 +86,12 @@ export function WhyChooseUs() {
                   variant="depth"
                   distance={34}
                   className={cn(
-                    "pl-10 lg:pl-0",
+                    "pl-8 sm:pl-10 lg:pl-0",
                     right ? "lg:col-start-2 lg:pl-14" : "lg:pr-14",
                   )}
                 >
                   <TiltCard intensity={6}>
-                    <div className="relative transform-3d p-8 lg:p-10">
+                    <div className="relative transform-3d p-6 sm:p-8 lg:p-10">
                       <CardLayer
                         z={8}
                         as="span"

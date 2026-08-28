@@ -89,7 +89,7 @@ export function HeroScene({ light, quality, active }: Props) {
     >
       <Exposure light={light} />
       <fog attach="fog" args={[fogColor, 14, 42]} />
-      <CameraRig sway={compact ? 0.4 : 1} dolly={compact ? 1.4 : 2.4} />
+      <CameraRig sway={compact ? 0.4 : 1} />
 
       <Backdrop light={light} encode={!bloom} halo={compact ? [0.5, 0.28] : [0.72, 0.55]} />
 

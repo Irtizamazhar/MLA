@@ -10,7 +10,7 @@ import { CardLayer, TiltCard } from "@/components/ui/TiltCard";
 
 export function PracticeAreas() {
   return (
-    <section id="expertise" className="relative py-28 lg:py-36">
+    <section id="expertise" className="relative py-12 sm:py-14 lg:py-16">
       <div
         aria-hidden
         className="pointer-events-none absolute inset-x-0 top-0 h-px"
@@ -30,7 +30,7 @@ export function PracticeAreas() {
           description="Six disciplines, one standard of preparation. Each matter is led by a partner and staffed to the question actually in dispute."
         />
 
-        <div className="mt-16 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-8 grid gap-5 sm:mt-10 sm:grid-cols-2 lg:grid-cols-3">
           {PRACTICE_AREAS.map((area, i) => (
             <Reveal
               key={area.id}
@@ -40,7 +40,7 @@ export function PracticeAreas() {
             >
               <TiltCard className="h-full">
                 {/* Each element sits at its own depth, so the card has interior parallax. */}
-                <div className="relative flex h-full transform-3d flex-col p-8">
+                <div className="relative flex h-full transform-3d flex-col p-6 sm:p-8">
                   <CardLayer
                     z={12}
                     className="absolute right-7 top-7 font-display text-sm text-muted/50"

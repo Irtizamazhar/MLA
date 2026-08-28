@@ -38,7 +38,7 @@ export function Hero() {
     <section
       id="home"
       ref={ref}
-      className="relative isolate flex min-h-[100svh] items-center overflow-hidden pb-[36svh] pt-32 sm:pb-[32svh] lg:pb-0 lg:pt-24"
+      className="relative isolate flex min-h-[100svh] items-center overflow-hidden pb-[34svh] pt-28 sm:pb-[30svh] lg:pb-0 lg:pt-24"
     >
       <HeroStage />
 
@@ -62,17 +62,17 @@ export function Hero() {
             stagger={0.13}
             text="Justice. Integrity. Excellence."
             accent={["Excellence."]}
-            className="display-xl display-3d mt-7 max-w-[13ch] uppercase text-ink-strong"
+            className="display-xl display-3d mt-5 max-w-[13ch] uppercase text-ink-strong sm:mt-7"
           />
 
           <motion.p
             {...rise(0.95)}
-            className="mt-8 max-w-xl text-[1.02rem] leading-[1.85] text-muted"
+            className="mt-6 max-w-xl text-[0.95rem] leading-[1.8] text-muted sm:mt-8 sm:text-[1.02rem] sm:leading-[1.85]"
           >
             {SITE.description}
           </motion.p>
 
-          <motion.div {...rise(1.15)} className="mt-11 flex flex-wrap items-center gap-4">
+          <motion.div {...rise(1.15)} className="mt-8 flex flex-wrap items-center gap-3 sm:mt-11 sm:gap-4">
             <MagneticButton href="#expertise">Explore Our Expertise</MagneticButton>
             <MagneticButton href="#consult" variant="outline">
               Contact Us
@@ -82,7 +82,7 @@ export function Hero() {
           {/* Quiet proof line — credibility before the visitor scrolls at all. */}
           <motion.dl
             {...rise(1.4)}
-            className="mt-14 flex flex-wrap items-center gap-x-10 gap-y-4 border-t border-line pt-7"
+            className="mt-10 flex flex-wrap items-center gap-x-7 gap-y-4 border-t border-line pt-6 sm:mt-14 sm:gap-x-10 sm:pt-7"
           >
             {STATS.slice(0, 3).map((stat) => (
               <div key={stat.id} className="flex items-baseline gap-2.5">

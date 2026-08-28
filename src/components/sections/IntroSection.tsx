@@ -10,8 +10,8 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 
 export function IntroSection() {
   return (
-    <section id="about" className="relative py-28 lg:py-40">
-      <div className="shell grid items-center gap-16 lg:grid-cols-[0.95fr_1.05fr] lg:gap-20">
+    <section id="about" className="relative py-12 sm:py-14 lg:py-16">
+      <div className="shell grid items-center gap-10 sm:gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16">
         {/* Bound volumes in 3D — the reading half of the practice. */}
         <Reveal className="order-2 lg:order-1">
           <div className="relative mx-auto aspect-square w-full max-w-[30rem]">

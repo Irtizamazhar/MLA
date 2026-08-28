@@ -17,6 +17,7 @@ function useAnchorInterception(scrollTo?: (el: HTMLElement) => void) {
       }
       const anchor = (event.target as HTMLElement | null)?.closest?.<HTMLAnchorElement>(
         'a[href^="#"]',
+      
       );
       const hash = anchor?.getAttribute("href");
       if (!hash || hash === "#") return;
@@ -66,12 +67,15 @@ function NativeScrollBridge() {
         velocity: 0,
       });
     };
+    
     sync();
     window.addEventListener("scroll", sync, { passive: true });
     window.addEventListener("resize", sync);
     return () => {
       window.removeEventListener("scroll", sync);
       window.removeEventListener("resize", sync);
+
+      
     };
   }, []);
 
@@ -98,8 +102,7 @@ export function SmoothScroll({ children }: { children: React.ReactNode }) {
         lerp: 0.085,
         wheelMultiplier: 0.9,
         smoothWheel: true,
-        // Native touch scrolling stays native — synthesised touch inertia
-        // feels wrong on phones and costs frames next to the WebGL hero.
+        
         syncTouch: false,
       }}
     >

@@ -17,11 +17,11 @@ function Wordmark({ onClick }: { onClick?: () => void }) {
     <Link
       href="/"
       onClick={onClick}
-      className="group flex items-baseline gap-2 font-display text-[1.0625rem] uppercase tracking-[0.26em] text-ink-strong"
+      className="group flex items-baseline gap-2 font-display text-[0.9375rem] uppercase tracking-[0.18em] text-ink-strong sm:text-[1.0625rem] sm:tracking-[0.26em]"
       aria-label={`${SITE.name} — home`}
     >
       <span className="gold-text font-semibold">{SITE.wordmark.lead}</span>
-      <span className="text-[0.78rem] tracking-[0.4em] text-muted transition-colors duration-500 group-hover:text-ink">
+      <span className="text-[0.62rem] tracking-[0.24em] text-muted transition-colors duration-500 group-hover:text-ink sm:text-[0.78rem] sm:tracking-[0.4em]">
         {SITE.wordmark.trail}
       </span>
     </Link>
@@ -128,7 +128,7 @@ export function Navbar() {
             : "border-b border-transparent bg-transparent py-5",
         )}
       >
-        <nav className="shell flex items-center justify-between gap-6">
+        <nav className="shell flex items-center justify-between gap-3 sm:gap-6">
           <Wordmark />
 
           <div className="hidden items-center gap-7 lg:flex">
@@ -137,7 +137,7 @@ export function Navbar() {
             ))}
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 sm:gap-3">
             <ThemeToggle />
             <MagneticButton
               href="#consult"

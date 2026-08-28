@@ -49,7 +49,7 @@ const CONTACT = [
 
 export function Footer() {
   return (
-    <footer className="relative overflow-hidden border-t border-line pt-20">
+    <footer className="relative overflow-hidden border-t border-line pt-10 sm:pt-12">
       <div
         aria-hidden
         className="pointer-events-none absolute -top-40 left-1/2 h-80 w-[48rem] -translate-x-1/2 rounded-full blur-[130px] opacity-40"
@@ -60,8 +60,8 @@ export function Footer() {
       />
 
       <div className="shell relative">
-        <div className="grid gap-14 lg:grid-cols-[1.4fr_1fr_1fr]">
-          <Reveal>
+        <div className="grid gap-10 sm:grid-cols-2 sm:gap-12 lg:grid-cols-[1.4fr_1fr_1fr]">
+          <Reveal className="sm:col-span-2 lg:col-span-1">
             <Link
               href="/"
               className="flex items-baseline gap-2 font-display text-lg uppercase tracking-[0.26em] text-ink-strong"
@@ -154,7 +154,7 @@ export function Footer() {
           </Reveal>
         </div>
 
-        <div className="hairline mt-16" />
+        <div className="hairline mt-8 sm:mt-10" />
 
         <div className="flex flex-col items-center justify-between gap-4 py-8 text-[0.72rem] tracking-[0.06em] text-muted sm:flex-row">
           <p>

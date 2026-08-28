@@ -40,7 +40,7 @@ function Portrait({ advocate }: { advocate: Advocate }) {
 
 export function TeamPreview() {
   return (
-    <section id="team" className="relative py-28 lg:py-36">
+    <section id="team" className="relative py-12 sm:py-14 lg:py-16">
       <div className="shell">
         <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <SectionHeading
@@ -58,7 +58,7 @@ export function TeamPreview() {
           </Reveal>
         </div>
 
-        <div className="mt-16 grid gap-6 md:grid-cols-3">
+        <div className="mt-8 grid gap-6 sm:mt-10 sm:grid-cols-2 lg:grid-cols-3">
           {TEAM_PREVIEW.map((advocate, i) => (
             <Reveal key={advocate.id} variant="depth" delay={i * 0.1}>
               <TiltCard intensity={8}>
@@ -81,7 +81,7 @@ export function TeamPreview() {
           ))}
         </div>
 
-        <Reveal delay={0.12} className="mt-12">
+        <Reveal delay={0.12} className="mt-7 sm:mt-8">
           <span
             className="group inline-flex cursor-default items-center gap-2.5 text-[0.7rem] uppercase tracking-[0.2em] text-muted"
             title="The team page is not published yet"

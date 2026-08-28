@@ -15,13 +15,13 @@ function StatCell({ stat, active, delay }: { stat: Stat; active: boolean; delay:
   return (
     // Numbers arrive out of depth rather than simply fading up.
     <Reveal variant="depth" delay={delay} className="group relative">
-      <div className="relative flex transform-3d flex-col items-center px-4 py-10 text-center transition-transform duration-700 ease-[var(--ease-lux)] group-hover:[transform:rotateX(7deg)_translateZ(26px)]">
+      <div className="relative flex transform-3d flex-col items-center px-2 py-8 text-center sm:px-4 sm:py-10 transition-transform duration-700 ease-[var(--ease-lux)] group-hover:[transform:rotateX(7deg)_translateZ(26px)]">
         <span className="font-display text-[clamp(2.75rem,6vw,4.25rem)] leading-none text-ink-strong">
           <span className="gold-text tabular-nums">{Math.round(value)}</span>
           <span className="text-[var(--gold)]">{stat.suffix}</span>
         </span>
         <span className="mt-5 h-px w-8 bg-[var(--gold)]/60" />
-        <span className="mt-5 text-[0.68rem] uppercase tracking-[0.22em] text-muted">
+        <span className="mt-5 text-[0.6rem] uppercase tracking-[0.16em] text-muted sm:text-[0.68rem] sm:tracking-[0.22em]">
           {stat.label}
         </span>
         {/* Reflection: a hint of a polished surface under the numerals. */}
@@ -43,11 +43,11 @@ export function Statistics() {
   const inView = useInView(ref, { once: true, margin: "-18% 0px" });
 
   return (
-    <section className="relative py-24">
+    <section className="relative py-8 sm:py-10">
       <div className="shell">
         <div
           ref={ref}
-          className="relative grid grid-cols-2 gap-y-4 rounded-3xl border border-line bg-[color-mix(in_oklab,var(--bg-elev)_70%,transparent)] px-4 py-6 backdrop-blur-[2px] perspective-[1000px] lg:grid-cols-4"
+          className="relative grid grid-cols-2 gap-y-4 rounded-3xl border border-line bg-[color-mix(in_oklab,var(--bg-elev)_70%,transparent)] px-2 py-4 backdrop-blur-[2px] sm:px-4 sm:py-6 perspective-[1000px] lg:grid-cols-4"
         >
           {/* Dividers sit between columns only — never on the last cell of a row. */}
           {STATS.map((stat, i) => (
