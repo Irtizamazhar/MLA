@@ -10,9 +10,9 @@ import { SITE } from "@/lib/content";
 
 export function FinalCTA() {
   return (
-    <section id="consult" className="relative py-12 sm:py-14 lg:py-16">
+    <section id="consult" className="relative py-24 lg:py-32">
       <div className="shell">
-        <div className="relative overflow-hidden rounded-[1.5rem] border border-line px-5 py-14 text-center sm:rounded-[2rem] sm:px-6 sm:py-16 lg:px-16 lg:py-20">
+        <div className="relative overflow-hidden rounded-[2rem] border border-line px-6 py-24 text-center lg:px-16 lg:py-32">
           {/* Ground */}
           <div
             aria-hidden
@@ -48,7 +48,6 @@ export function FinalCTA() {
             <AnimatedText
               variant="mask"
               text="Your Case Deserves the Right Legal Strategy."
-              accent={["Strategy."]}
               className="display-lg mx-auto mt-7 max-w-4xl text-balance text-ink-strong"
             />
 
@@ -56,8 +55,8 @@ export function FinalCTA() {
               Speak with our legal team and take the next step with confidence.
             </Reveal>
 
-            <Reveal delay={0.2} className="mt-10 flex flex-col items-center gap-5">
-              <MagneticButton href="#consult" strength={0.35}>
+            <Reveal delay={0.2} className="mt-12 flex flex-col items-center gap-6">
+              <MagneticButton href="/contact" strength={0.35}>
                 Schedule a Consultation
               </MagneticButton>
               <a
