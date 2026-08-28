@@ -214,11 +214,7 @@ export function Navbar() {
           <div className="flex items-center gap-3">
             {/* <ThemeToggle /> */}
             <MagneticButton
-<<<<<<< HEAD
-              href="/contact"
-=======
               href="/student"
->>>>>>> feature/student-portal
               className="hidden md:inline-flex"
               strength={0.22}
             >
