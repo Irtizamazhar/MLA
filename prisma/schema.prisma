@@ -1,0 +1,260 @@
+// MLA Advocates — admin panel datastore.
+//
+// SQLite so the panel runs with no infrastructure to provision; every model
+// below mirrors something the public site already renders, so the seed can
+// reproduce today's pages exactly. Moving to Postgres later is a change to the
+// `datasource` block and a fresh migration — no model edits.
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../node_modules/.prisma/client"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// ---------------------------------------------------------------- settings
+
+/// Singleton row (id = 1). Mirrors the old `SITE` constant.
+model SiteSetting {
+  id            Int      @id @default(1)
+  name          String
+  wordmarkLead  String
+  wordmarkTrail String
+  tagline       String
+  description   String
+  email         String
+  phone         String
+  linkedin      String
+  linkedinName  String
+  updatedAt     DateTime @updatedAt
+}
+
+/// Navigation and footer links. `placement` separates the two lists.
+model NavItem {
+  id        String  @id @default(cuid())
+  label     String
+  href      String
+  placement String // "nav" | "footer"
+  sort      Int
+  isReady   Boolean @default(true)
+
+  @@index([placement, sort])
+}
+
+model SocialLink {
+  id        String  @id @default(cuid())
+  label     String
+  url       String
+  glyph     String // key into the SVG registry in the Footer
+  sort      Int
+  isVisible Boolean @default(true)
+
+  @@index([sort])
+}
+
+// ---------------------------------------------------------------- content
+
+model PracticeArea {
+  id          String  @id @default(cuid())
+  slug        String  @unique
+  title       String
+  description String
+  icon        String // key into PracticeIcon's glyph registry
+  sort        Int
+  isVisible   Boolean @default(true)
+
+  @@index([sort])
+}
+
+model Value {
+  id          String @id @default(cuid())
+  indexLabel  String
+  title       String
+  description String
+  sort        Int
+
+  @@index([sort])
+}
+
+/// The homepage counters and the about-page band are the same shape but
+/// deliberately separate rows, because the firm publishes different figures.
+model Statistic {
+  id     String @id @default(cuid())
+  scope  String // "home" | "about"
+  value  Int
+  suffix String
+  label  String
+  sort   Int
+
+  @@index([scope, sort])
+}
+
+model Principle {
+  id   String @id @default(cuid())
+  title String
+  text  String
+  sort  Int
+
+  @@index([sort])
+}
+
+model Institution {
+  id          String @id @default(cuid())
+  name        String
+  description String
+  sort        Int
+
+  @@index([sort])
+}
+
+/// The six left-ruled tiles at the foot of /about.
+model PracticeTile {
+  id          String @id @default(cuid())
+  title       String
+  description String
+  sort        Int
+
+  @@index([sort])
+}
+
+/// The three numbered cards on /contact.
+model ContactCard {
+  id          String @id @default(cuid())
+  indexLabel  String
+  title       String
+  description String
+  sort        Int
+
+  @@index([sort])
+}
+
+/// The three "collection focus" cards on /library.
+model LibraryCollection {
+  id         String @id @default(cuid())
+  indexLabel String
+  title      String
+  text       String
+  icon       String // lucide key: BookOpen | Scale | Landmark
+  sort       Int
+
+  @@index([sort])
+}
+
+model FaqGroup {
+  id    String    @id @default(cuid())
+  slug  String    @unique
+  title String
+  sort  Int
+  items FaqItem[]
+
+  @@index([sort])
+}
+
+model FaqItem {
+  id          String   @id @default(cuid())
+  groupId     String
+  group       FaqGroup @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  question    String
+  answer      String
+  sort        Int
+  isPublished Boolean  @default(true)
+
+  @@index([groupId, sort])
+}
+
+/// Free-form copy that lives inside JSX today: headlines, intro paragraphs,
+/// button labels. Addressed as page + field so the admin can render a form
+/// without a migration per string.
+model PageContent {
+  id      String @id @default(cuid())
+  pageKey String
+  fieldKey String
+  value   String
+
+  @@unique([pageKey, fieldKey])
+  @@index([pageKey])
+}
+
+model SeoMeta {
+  id          String  @id @default(cuid())
+  pageKey     String  @unique
+  title       String
+  description String
+  keywords    String // comma separated
+  ogImageId   String?
+  ogImage     Media?  @relation(fields: [ogImageId], references: [id], onDelete: SetNull)
+}
+
+// ------------------------------------------------------------------ media
+
+model Media {
+  id        String   @id @default(cuid())
+  filename  String
+  url       String
+  mime      String
+  size      Int
+  width     Int?
+  height    Int?
+  alt       String   @default("")
+  createdAt DateTime @default(now())
+
+  seoMeta SeoMeta[]
+
+  @@index([createdAt])
+}
+
+// ---------------------------------------------------------------- enquiries
+
+model ContactMessage {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  phone     String
+  area      String
+  message   String
+  status    String   @default("new") // new | read | replied | archived
+  createdAt DateTime @default(now())
+
+  @@index([status, createdAt])
+}
+
+// -------------------------------------------------------------------- auth
+
+model AdminUser {
+  id           String    @id @default(cuid())
+  email        String    @unique
+  name         String
+  passwordHash String
+  role         String    @default("admin") // admin | editor
+  lastLoginAt  DateTime?
+  createdAt    DateTime  @default(now())
+
+  sessions AdminSession[]
+  logs     ActivityLog[]
+}
+
+model AdminSession {
+  id        String   @id @default(cuid())
+  token     String   @unique
+  userId    String
+  user      AdminUser @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  @@index([expiresAt])
+}
+
+model ActivityLog {
+  id        String     @id @default(cuid())
+  userId    String?
+  user      AdminUser? @relation(fields: [userId], references: [id], onDelete: SetNull)
+  action    String // created | updated | deleted | signed-in
+  entity    String
+  summary   String
+  createdAt DateTime   @default(now())
+
+  @@index([createdAt])
+}
