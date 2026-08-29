@@ -3,7 +3,7 @@
 import { createPortal } from "react-dom";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { motion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import { useLenis } from "lenis/react";
 
 import { NAV_ITEMS, SITE, type NavItem } from "@/lib/content";
@@ -189,6 +189,10 @@ export function Navbar() {
     </motion.div>
   ) : null;
 
+  // AnimatePresence has to outlive `open` — and stay in one place in the tree —
+  // or the exit animation is dropped and the menu just vanishes.
+  const overlay = <AnimatePresence>{mobileMenu}</AnimatePresence>;
+
   return (
     <>
       <motion.header
@@ -225,7 +229,7 @@ export function Navbar() {
         </nav>
       </motion.header>
 
-      {open && portalTarget ? createPortal(mobileMenu, portalTarget) : mobileMenu}
+      {portalTarget ? createPortal(overlay, portalTarget) : overlay}
     </>
   );
 }
