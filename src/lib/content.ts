@@ -1,7 +1,7 @@
 /**
  * Single source of truth for landing-page copy and navigation.
  *
- * Routes for Team / Gallery / Blogs are declared here but not yet
+ * Routes for Team / Gallery are declared here but not yet
  * implemented — the pages land later.
  * Anything marked `ready: false` renders as a link that is visibly present but
  * flagged, so the nav does not silently 404 before those routes exist.
@@ -19,7 +19,6 @@ export const NAV_ITEMS: NavItem[] = [
   { label: "Portfolio", href: "/portfolio", ready: true },
   { label: "Library", href: "/library", ready: true },
   { label: "Gallery", href: "/gallery", ready: false },
-  { label: "Blogs", href: "/blogs", ready: false },
   { label: "FAQ", href: "/faq", ready: true },
   { label: "Contact", href: "/contact", ready: true },
 ];
@@ -29,7 +28,6 @@ export const FOOTER_LINKS: NavItem[] = [
   { label: "Services", href: "#expertise", ready: true },
   { label: "Library", href: "/library", ready: true },
   { label: "Portfolio", href: "/portfolio", ready: true },
-  { label: "Blogs", href: "/blogs", ready: false },
   { label: "Contact", href: "/contact", ready: true },
 ];
 

@@ -15,9 +15,8 @@ import { CursorGlow } from "@/components/ui/CursorGlow";
 import { ScrollProgress } from "@/components/ui/ScrollProgress";
 
 /**
- * Landing page only. Every section below is self-contained, so the About /
- * Team / Portfolio / Library / Gallery / Blogs / FAQ / Contact routes can be
- * added later without touching this composition.
+ * Landing page only. Every section below is self-contained, so the Team and
+ * Gallery routes can be added later without touching this composition.
  */
 export default function HomePage() {
   const [showBackToTop, setShowBackToTop] = useState(false);
