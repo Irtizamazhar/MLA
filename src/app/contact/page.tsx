@@ -22,7 +22,7 @@ export default function ContactPage() {
             </div>
           </div>
 
-          <div className="grid items-center gap-6 sm:gap-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(18rem,0.85fr)] lg:gap-16">
+          <div className="grid items-start gap-6 sm:gap-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(18rem,0.85fr)] lg:gap-16">
             <div className="w-full max-w-[46rem] lg:justify-self-start">
               <h1 className="display-lg max-w-full text-ink-strong">
                 Let’s discuss your matter with clarity and confidence.
