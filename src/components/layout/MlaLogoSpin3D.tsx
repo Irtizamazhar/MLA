@@ -1,10 +1,10 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { Center, useGLTF } from "@react-three/drei";
-import { RoomEnvironment } from "three-stdlib";
+import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 
 /**
  * Navbar mark.
@@ -130,3 +130,4 @@ export function MlaLogoSpin3D({ className = "" }: { className?: string }) {
 useGLTF.preload(MODEL);
 
 export default MlaLogoSpin3D;
+

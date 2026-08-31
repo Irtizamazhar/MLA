@@ -1,10 +1,10 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { Center, OrbitControls, useGLTF } from "@react-three/drei";
-import { RoomEnvironment } from "three-stdlib";
+import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 
 /**
  * FAQ page visual: a white cube with a glass question mark on all four side
@@ -122,7 +122,7 @@ function Scene() {
 
     // Billboard by hand. Each icon hangs under two rotating groups, so its own
     // rotation has to be the camera's orientation expressed in its parent's
-    // space — otherwise it tumbles with the ring and reads upside down.
+    // space â€” otherwise it tumbles with the ring and reads upside down.
     state.camera.getWorldQuaternion(camQ);
     icons.current.forEach((icon) => {
       if (!icon?.parent) return;
@@ -209,3 +209,4 @@ export function FaqQuestion3D({ className = "" }: { className?: string }) {
 useGLTF.preload(MODEL);
 
 export default FaqQuestion3D;
+
