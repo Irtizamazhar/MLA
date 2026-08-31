@@ -1,4 +1,4 @@
-import { Footer } from "@/components/layout/Footer";
+﻿import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
 import { CursorGlow } from "@/components/ui/CursorGlow";
 import { ScrollProgress } from "@/components/ui/ScrollProgress";
@@ -6,7 +6,7 @@ import { StudentPortal } from "@/components/ui/StudentPortal";
 import { StudentPortalHeroVisual } from "@/components/ui/StudentPortalHeroVisual";
 
 export const metadata = {
-  title: "Student Portal — MLA Advocates",
+  title: "Student Portal â€” MLA Advocates",
   description:
     "Course programme and chambers material for students and interns at MLA Advocates.",
 };
@@ -18,10 +18,16 @@ export default function StudentPage() {
       <CursorGlow />
       <Navbar />
 
-      <main id="main" className="relative overflow-hidden pb-16 pt-28 sm:pb-20 sm:pt-32 lg:pt-32">
+      <main id="main" className="relative overflow-hidden pb-16 pt-20 sm:pb-20 sm:pt-24 lg:pt-24">
         <section className="shell !mx-auto w-full max-w-[76rem]">
           <div className="student-portal-hero-grid items-start">
             <div className="max-w-[46rem]">
+              <div className="mb-6 sm:mb-8">
+                <div className="inline-block">
+                  <span className="eyebrow text-[var(--gold)]">The Pupillage</span>
+                  <div className="mt-3 h-px w-10 bg-[var(--gold)]/50" />
+                </div>
+              </div>
               <h1 className="display-lg mt-0 text-ink-strong leading-[0.86]">
                 Training that starts where the textbook stops.
               </h1>
@@ -44,3 +50,7 @@ export default function StudentPage() {
     </>
   );
 }
+
+
+
+

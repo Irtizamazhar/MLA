@@ -1,34 +1,67 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
-import { Canvas, useFrame } from "@react-three/fiber";
-import { Center, Environment, Lightformer, useGLTF } from "@react-three/drei";
+import { Canvas, useFrame, useThree } from "@react-three/fiber";
+import { Center, useGLTF } from "@react-three/drei";
+import { RoomEnvironment } from "three-stdlib";
 
 /**
  * Navbar mark.
- *   - The gold ring, scales and MLA turn back and forth rather than spinning.
- *     The shape is 12.7 units across but only 0.4 thick, so a full revolution
- *     takes it edge-on twice a turn; at that angle it collapses to roughly a
- *     pixel in a 64px canvas and reads as a blink. Swinging short of that angle
- *     keeps the movement without ever losing the mark.
- *   - Hover holds the mark where it is and slides the name in beside it.
+ *   - The gold ring, scales and MLA spin continuously and read correctly from
+ *     both sides, because each shape is mirrored onto the back.
+ *   - Hover stops the spin where it is and slides the name in beside the mark.
  *     Leaving resumes from the same angle, no jump.
  */
 
 const MODEL = "/mla-logo-3d.glb";
-const SWING_LIMIT = 0.55; // radians, ~31° either side of straight on
-const SWING_SPEED = 0.9; // radians per second of phase
+const SPIN_SPEED = 0.85; // radians per second
+
+/**
+ * Reflections for the gold, built straight from three's own room environment.
+ * drei's <Environment> renders its children through a second scene portal,
+ * which throws once the page has hit the browser's WebGL context limit; this
+ * needs no portal and no download.
+ */
+function Reflections() {
+  const { gl, scene } = useThree();
+  useEffect(() => {
+    const pmrem = new THREE.PMREMGenerator(gl);
+    const env = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+    scene.environment = env;
+    return () => {
+      scene.environment = null;
+      env.dispose();
+      pmrem.dispose();
+    };
+  }, [gl, scene]);
+  return null;
+}
+
+/**
+ * Browsers cap how many live WebGL contexts a page may hold. The navbar
+ * remounts on every navigation and the old context is not reclaimed promptly,
+ * so the cap is reached and further contexts are refused. Handing it back on
+ * unmount keeps the count flat.
+ */
+function ReleaseContext() {
+  const { gl } = useThree();
+  useEffect(
+    () => () => {
+      gl.forceContextLoss();
+      gl.dispose();
+    },
+    [gl],
+  );
+  return null;
+}
 
 function Logo({ hovered }: { hovered: boolean }) {
   const { scene } = useGLTF(MODEL);
   const spin = useRef<THREE.Group>(null);
 
-  // useGLTF caches the loaded scene. Rendering its meshes with <primitive>
-  // REPARENTS them out of that cached scene, so after a client-side navigation
-  // the next mount finds nothing left to draw and the logo goes blank until a
-  // hard refresh. Cloning gives every mount its own copy and leaves the cache
-  // untouched.
+  // Clone per mount: <primitive> reparents meshes out of the cached scene,
+  // which otherwise leaves it empty after a client-side navigation.
   const inner = useMemo(() => {
     const copy = scene.clone(true);
     const list: THREE.Mesh[] = [];
@@ -39,15 +72,8 @@ function Logo({ hovered }: { hovered: boolean }) {
     return list;
   }, [scene]);
 
-  // Phase is accumulated rather than read off the clock, so hovering holds the
-  // mark at its current angle and leaving carries on from there.
-  const phase = useRef(0);
-
   useFrame((_, delta) => {
-    const group = spin.current;
-    if (!group || hovered) return;
-    phase.current += delta * SWING_SPEED;
-    group.rotation.y = Math.sin(phase.current) * SWING_LIMIT;
+    if (!hovered && spin.current) spin.current.rotation.y += delta * SPIN_SPEED;
   });
 
   return (
@@ -76,17 +102,13 @@ export function MlaLogoSpin3D({ className = "" }: { className?: string }) {
         gl={{ antialias: true, alpha: true }}
         style={{ background: "transparent" }}
       >
-        <ambientLight intensity={0.4} />
-        <directionalLight position={[5, 7, 9]} intensity={2.2} />
-        <directionalLight position={[-7, -3, 5]} intensity={0.7} color="#8a6d22" />
+        <ambientLight intensity={0.45} />
+        <directionalLight position={[5, 7, 9]} intensity={2.4} />
+        <directionalLight position={[-7, -3, 5]} intensity={0.8} color="#8a6d22" />
 
+        <Reflections />
+        <ReleaseContext />
         <Logo hovered={hovered} />
-
-        <Environment resolution={128}>
-          <Lightformer intensity={3.5} position={[0, 6, -7]} scale={[14, 7, 1]} />
-          <Lightformer intensity={2} position={[-7, 2, 3]} scale={[4, 10, 1]} color="#fff8e6" />
-          <Lightformer intensity={1.4} position={[7, -2, 3]} scale={[4, 10, 1]} color="#c8a44d" />
-        </Environment>
       </Canvas>
 
       {/* Name panel. Absolute, so the navbar never reflows when it appears. */}

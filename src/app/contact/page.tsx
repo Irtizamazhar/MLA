@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
@@ -13,11 +13,11 @@ export default function ContactPage() {
       <CursorGlow />
       <Navbar />
 
-      <main id="main" className="relative overflow-hidden pb-16 pt-20 sm:pb-20 sm:pt-28 lg:pt-24">
+      <main id="main" className="relative overflow-hidden pb-16 pt-20 sm:pb-20 sm:pt-24 lg:pt-24">
         <section className="shell !mx-auto w-full max-w-[76rem]">
           <div className="mb-6 sm:mb-8">
             <div className="inline-block">
-              <span className="eyebrow text-[var(--gold)]">Contact</span>
+              <span className="eyebrow text-[var(--gold)]">The Brief</span>
               <div className="mt-3 h-px w-10 bg-[var(--gold)]/50" />
             </div>
           </div>
@@ -25,7 +25,7 @@ export default function ContactPage() {
           <div className="grid items-start gap-6 sm:gap-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(18rem,0.85fr)] lg:gap-16">
             <div className="w-full max-w-[46rem] lg:justify-self-start">
               <h1 className="display-lg max-w-full text-ink-strong">
-                Let’s discuss your matter with clarity and confidence.
+                Letâ€™s discuss your matter with clarity and confidence.
               </h1>
 
               <p className="mt-5 max-w-full text-[0.9375rem] leading-7 text-muted sm:mt-6 sm:text-base sm:leading-8 md:text-lg">
@@ -104,3 +104,5 @@ export default function ContactPage() {
     </>
   );
 }
+
+

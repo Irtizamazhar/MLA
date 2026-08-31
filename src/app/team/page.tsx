@@ -1,4 +1,4 @@
-import { Footer } from "@/components/layout/Footer";
+﻿import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
 import { FinalCTA } from "@/components/sections/FinalCTA";
 import { TeamHero } from "@/components/sections/TeamHero";
@@ -53,7 +53,7 @@ export default function TeamPage() {
       <CursorGlow />
       <Navbar />
 
-      <main id="main" className="relative overflow-hidden pb-16 pt-20 sm:pb-20 sm:pt-28 lg:pt-24">
+      <main id="main" className="relative overflow-hidden pb-16 pt-20 sm:pb-20 sm:pt-24 lg:pt-24">
         <TeamHero />
         <TeamRoster />
         <FinalCTA />
@@ -63,3 +63,5 @@ export default function TeamPage() {
     </>
   );
 }
+
+

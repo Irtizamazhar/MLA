@@ -1,4 +1,4 @@
-import { Footer } from "@/components/layout/Footer";
+﻿import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
 import { FinalCTA } from "@/components/sections/FinalCTA";
 import { PortfolioExpertise } from "@/components/sections/PortfolioExpertise";
@@ -14,7 +14,7 @@ import {
 } from "@/lib/portfolio";
 
 export const metadata = {
-  title: `${PORTFOLIO_PROFILE.name} — ${PORTFOLIO_PROFILE.title}`,
+  title: `${PORTFOLIO_PROFILE.name} â€” ${PORTFOLIO_PROFILE.title}`,
   description: PORTFOLIO_PROFILE.summary,
 };
 
@@ -62,7 +62,7 @@ export default function PortfolioPage() {
       <CursorGlow />
       <Navbar />
 
-      <main id="main" className="relative overflow-hidden pb-16 pt-20 sm:pb-20 sm:pt-28 lg:pt-24">
+      <main id="main" className="relative overflow-hidden pb-16 pt-20 sm:pb-20 sm:pt-24 lg:pt-24">
         <PortfolioHero />
         <PortfolioPractice />
         <PortfolioExpertise />
@@ -73,3 +73,5 @@ export default function PortfolioPage() {
     </>
   );
 }
+
+

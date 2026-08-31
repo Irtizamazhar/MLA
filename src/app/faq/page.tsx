@@ -1,9 +1,10 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
 import { CursorGlow } from "@/components/ui/CursorGlow";
 import { FaqSearch } from "@/components/ui/FaqSearch";
+import { FaqQuestion3DClient } from "@/components/ui/FaqQuestion3DClient";
 import { ScrollProgress } from "@/components/ui/ScrollProgress";
 import { FAQ_GROUPS } from "@/lib/faq";
 
@@ -50,23 +51,31 @@ export default function FaqPage() {
       <CursorGlow />
       <Navbar />
 
-      <main id="main" className="relative overflow-hidden pb-16 pt-20 sm:pb-20 sm:pt-28 lg:pt-24">
+      <main id="main" className="relative overflow-hidden pb-16 pt-5 sm:pb-20 sm:pt-6 lg:pt-6">
         <section className="shell !mx-auto w-full max-w-[76rem]">
-          <div className="mb-6 sm:mb-8">
-            <div className="inline-block">
-              <span className="eyebrow text-[var(--gold)]">FAQ</span>
-              <div className="mt-3 h-px w-10 bg-[var(--gold)]/50" />
-            </div>
-          </div>
+          <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(18rem,0.95fr)] lg:gap-6">
+            <div>
+              <div className="mb-6 sm:mb-8">
+                <div className="inline-block">
+                  <span className="eyebrow text-[var(--gold)]">The Questions</span>
+                  <div className="mt-3 h-px w-10 bg-[var(--gold)]/50" />
+                </div>
+              </div>
 
-          <div className="max-w-[46rem]">
-            <h1 className="display-lg text-ink-strong">
-              Questions clients ask before instructing counsel.
-            </h1>
-            <p className="mt-5 text-[0.9375rem] leading-7 text-muted sm:mt-6 sm:text-base sm:leading-8 md:text-lg">
-              Straight answers on fees, process, and confidentiality. If your question is
-              not here, put it to us directly and we will answer it plainly.
-            </p>
+              <div className="max-w-[46rem]">
+                <h1 className="display-lg text-ink-strong">
+                  Questions clients ask before instructing counsel.
+                </h1>
+                <p className="mt-5 text-[0.9375rem] leading-7 text-muted sm:mt-6 sm:text-base sm:leading-8 md:text-lg">
+                  Straight answers on fees, process, and confidentiality. If your question is
+                  not here, put it to us directly and we will answer it plainly.
+                </p>
+              </div>
+            </div>
+
+            {/* Decorative only, and a WebGL canvas is real work for a phone —
+                so it is desktop-only. */}
+            <FaqQuestion3DClient className="hidden h-[26rem] w-full lg:mt-10 lg:block xl:h-[29rem]" />
           </div>
         </section>
 
@@ -99,3 +108,9 @@ export default function FaqPage() {
     </>
   );
 }
+
+
+
+
+
+

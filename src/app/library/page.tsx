@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import { FileText } from "lucide-react";
 
 import { Footer } from "@/components/layout/Footer";
@@ -17,7 +17,7 @@ export default function LibraryPage() {
       <CursorGlow />
       <Navbar />
 
-      <main id="main" className="relative overflow-hidden pb-16 pt-14 sm:pb-20 sm:pt-16 lg:pt-12">
+      <main id="main" className="relative overflow-hidden pb-16 pt-20 sm:pb-20 sm:pt-24 lg:pt-24">
         <LibraryHero />
         <LibraryCollections />
         <LibraryBooks />
@@ -60,3 +60,6 @@ export default function LibraryPage() {
     </>
   );
 }
+
+
+

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "motion/react";
@@ -81,7 +81,7 @@ export function Hero() {
             </MagneticButton>
           </motion.div>
 
-          {/* Quiet proof line — credibility before the visitor scrolls at all. */}
+          {/* Quiet proof line â€” credibility before the visitor scrolls at all. */}
           <motion.dl
             {...rise(1.4)}
             className="mt-9 grid grid-cols-3 gap-3 border-t border-line pt-5 sm:mt-14 sm:flex sm:flex-wrap sm:items-center sm:gap-x-10 sm:gap-y-4 sm:pt-7"
@@ -121,3 +121,4 @@ export function Hero() {
     </section>
   );
 }
+

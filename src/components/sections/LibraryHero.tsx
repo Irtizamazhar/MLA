@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { BOOK_CATEGORIES, LIBRARY_BOOKS } from "@/lib/library";
 import { SectionVisual } from "@/components/three/SectionVisual";
@@ -100,3 +100,6 @@ export function LibraryHero() {
     </section>
   );
 }
+
+
+

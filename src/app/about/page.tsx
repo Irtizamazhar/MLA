@@ -1,4 +1,4 @@
-import { Footer } from "@/components/layout/Footer";
+﻿import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
 import { FinalCTA } from "@/components/sections/FinalCTA";
 import { CursorGlow } from "@/components/ui/CursorGlow";
@@ -7,7 +7,7 @@ import { ScrollProgress } from "@/components/ui/ScrollProgress";
 const principles = [
   {
     title: "Preparation",
-    text: "We build each case around facts, law, and risk — leaving no critical issue unexamined.",
+    text: "We build each case around facts, law, and risk â€” leaving no critical issue unexamined.",
   },
   {
     title: "Courage",
@@ -26,7 +26,7 @@ export default function AboutPage() {
       <CursorGlow />
       <Navbar />
 
-      <main id="main" className="relative overflow-hidden pb-16 pt-20 sm:pb-20 sm:pt-28 lg:pt-24">
+      <main id="main" className="relative overflow-hidden pb-16 pt-20 sm:pb-20 sm:pt-24 lg:pt-24">
         <div className="pointer-events-none absolute inset-0 -z-10">
           <div className="absolute left-1/2 top-0 h-72 w-72 -translate-x-1/2 rounded-full bg-[var(--gold)]/10 blur-[140px]" />
           <div className="absolute bottom-0 right-0 h-72 w-72 rounded-full bg-[var(--gold)]/8 blur-[120px]" />
@@ -51,7 +51,7 @@ export default function AboutPage() {
                 practice built on more than 12 years of courtroom experience and 500+ cases
                 across civil, criminal, family, labour, services, and arbitration matters. We
                 work closely with clients, helping them navigate complexity with direction and
-                confidence — backed by thoughtful preparation, rigorous advocacy, and a
+                confidence â€” backed by thoughtful preparation, rigorous advocacy, and a
                 steadfast commitment to the people we represent.
               </p>
             </div>
@@ -74,7 +74,7 @@ export default function AboutPage() {
               <div className="relative flex-1 pb-1 pt-1 sm:px-2 sm:pb-2 sm:pt-3 lg:pb-2 lg:pt-3">
                 <div className="mb-2 h-px w-10 bg-[var(--gold)] sm:mb-3 sm:w-16" />
                 <p className="font-display text-base leading-tight text-ink-strong sm:text-2xl md:text-3xl xl:text-4xl">
-                  “We believe good legal advice is clear, honest, and resolute.”
+                  â€œWe believe good legal advice is clear, honest, and resolute.â€
                 </p>
                 <p className="mt-2 text-[0.55rem] uppercase tracking-[0.16em] text-muted sm:mt-4 sm:text-sm sm:tracking-[0.22em]">
                   MLA Advocates
@@ -171,7 +171,7 @@ export default function AboutPage() {
             </h2>
             <p className="mt-4 text-base leading-8 text-muted md:text-lg">
               Alongside private practice, we are entrusted with panel advocacy for government and
-              institutional bodies — a mark of consistency, reliability, and standing in
+              institutional bodies â€” a mark of consistency, reliability, and standing in
               institutional litigation.
             </p>
           </div>
@@ -255,3 +255,4 @@ export default function AboutPage() {
     </>
   );
 }
+

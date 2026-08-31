@@ -1,9 +1,9 @@
-/**
+﻿/**
  * The gallery's plates.
  *
  * Every entry is placeholder data. No photographs have been supplied yet, so
  * each item renders as a typeset plate until `image` is filled in from the admin
- * panel — at which point the same card shows the photograph instead. The shape
+ * panel â€” at which point the same card shows the photograph instead. The shape
  * mirrors the `GalleryItem` model in `prisma/schema.prisma`.
  */
 
@@ -32,7 +32,7 @@ export const GALLERY_CATEGORIES: readonly GalleryCategory[] = [
 ];
 
 export const GALLERY_INTRO = {
-  eyebrow: "Gallery",
+  eyebrow: "The Record",
   title: "The practice, as it is worked",
   accent: ["worked"],
   description:
@@ -98,7 +98,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     id: "courts-family",
     title: "Family Court",
     caption:
-      "Dissolution, maintenance, custody, and guardianship — matters that call for pace and discretion in equal measure.",
+      "Dissolution, maintenance, custody, and guardianship â€” matters that call for pace and discretion in equal measure.",
     category: "Courts",
     date: "2024",
     shape: "square",
@@ -134,7 +134,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     id: "engagements-seminar",
     title: "Bar seminar",
     caption:
-      "Sessions with the bar on procedure and recent judgments — the reading that keeps a practice current is rarely done alone.",
+      "Sessions with the bar on procedure and recent judgments â€” the reading that keeps a practice current is rarely done alone.",
     category: "Engagements",
     date: "2025",
     shape: "square",
@@ -149,3 +149,4 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     shape: "wide",
   },
 ];
+

@@ -1,4 +1,4 @@
-/**
+﻿/**
  * The practice's people.
  *
  * Only the founder is published today; the rest are added from the admin panel,
@@ -25,11 +25,11 @@ export type TeamMember = {
 };
 
 export const TEAM_INTRO = {
-  eyebrow: "Our People",
+  eyebrow: "The Chambers",
   title: "The counsel behind the practice",
   accent: ["counsel"],
   description:
-    "MLA Advocates is a small practice by design. Every matter is handled by counsel who has read the file, not passed down a chain — and the people responsible for that work are named here.",
+    "MLA Advocates is a small practice by design. Every matter is handled by counsel who has read the file, not passed down a chain â€” and the people responsible for that work are named here.",
 } as const;
 
 export const TEAM_MEMBERS: TeamMember[] = [
@@ -42,14 +42,15 @@ export const TEAM_MEMBERS: TeamMember[] = [
     image: "/personal-image.jpg",
     bio: [
       "Mohsin Ali Abbasi founded MLA Advocates and leads its practice as an Advocate High Court in Islamabad. His work spans constitutional petitions, civil and criminal litigation, family and service matters, and commercial disputes, argued before the High Courts, District and Sessions Courts, and specialised tribunals.",
-      "Alongside private practice, he is entrusted with panel advocacy for government and institutional bodies — work that calls for consistency in preparation and a settled standing in institutional litigation.",
+      "Alongside private practice, he is entrusted with panel advocacy for government and institutional bodies â€” work that calls for consistency in preparation and a settled standing in institutional litigation.",
     ],
     credentials: [
       "Advocate High Court, Islamabad",
-      "Panel Advocate — National Highway Authority",
-      "Panel Advocate — Pakistan Housing Authority",
-      "Panel Advocate — Candidate Testing Services",
+      "Panel Advocate â€” National Highway Authority",
+      "Panel Advocate â€” Pakistan Housing Authority",
+      "Panel Advocate â€” Candidate Testing Services",
     ],
     profileHref: "/portfolio",
   },
 ];
+
