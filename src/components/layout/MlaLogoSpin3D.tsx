@@ -7,14 +7,18 @@ import { Center, Environment, Lightformer, useGLTF } from "@react-three/drei";
 
 /**
  * Navbar mark.
- *   - The gold ring, scales and MLA spin continuously and read correctly from
- *     both sides, because each shape is mirrored onto the back.
- *   - Hover stops the spin where it is and slides the name in beside the mark.
+ *   - The gold ring, scales and MLA turn back and forth rather than spinning.
+ *     The shape is 12.7 units across but only 0.4 thick, so a full revolution
+ *     takes it edge-on twice a turn; at that angle it collapses to roughly a
+ *     pixel in a 64px canvas and reads as a blink. Swinging short of that angle
+ *     keeps the movement without ever losing the mark.
+ *   - Hover holds the mark where it is and slides the name in beside it.
  *     Leaving resumes from the same angle, no jump.
  */
 
 const MODEL = "/mla-logo-3d.glb";
-const SPIN_SPEED = 0.85; // radians per second
+const SWING_LIMIT = 0.55; // radians, ~31° either side of straight on
+const SWING_SPEED = 0.9; // radians per second of phase
 
 function Logo({ hovered }: { hovered: boolean }) {
   const { scene } = useGLTF(MODEL);
@@ -35,8 +39,15 @@ function Logo({ hovered }: { hovered: boolean }) {
     return list;
   }, [scene]);
 
+  // Phase is accumulated rather than read off the clock, so hovering holds the
+  // mark at its current angle and leaving carries on from there.
+  const phase = useRef(0);
+
   useFrame((_, delta) => {
-    if (!hovered && spin.current) spin.current.rotation.y += delta * SPIN_SPEED;
+    const group = spin.current;
+    if (!group || hovered) return;
+    phase.current += delta * SWING_SPEED;
+    group.rotation.y = Math.sin(phase.current) * SWING_LIMIT;
   });
 
   return (
