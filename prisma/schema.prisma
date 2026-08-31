@@ -143,6 +143,57 @@ model LibraryCollection {
   @@index([sort])
 }
 
+/// A title on the /library shelf. `category` is the filter rail's key and must
+/// match one of the values in `BookCategory` in src/lib/library.ts.
+model Book {
+  id          String @id @default(cuid())
+  title       String
+  author      String
+  category    String // Constitutional | Civil | Criminal | Family | Corporate | Procedure
+  year        Int
+  edition     String
+  description String
+  sort        Int
+
+  @@index([sort])
+  @@index([category])
+}
+
+/// Counsel listed on /team and previewed on the home page. `bio` and
+/// `credentials` are newline-separated so the panel can edit them as one field
+/// each; the page splits them back into paragraphs and list items.
+model TeamMember {
+  id          String  @id @default(cuid())
+  name        String
+  position    String
+  practice    String
+  monogram    String
+  image       String?
+  bio         String
+  credentials String
+  profileHref String?
+  sort        Int
+
+  @@index([sort])
+}
+
+/// A plate on /gallery. `image` is null until a photograph is uploaded, and the
+/// page falls back to a typeset plate for as long as it stays that way.
+/// `shape` is the grid span: tall | wide | square.
+model GalleryItem {
+  id       String  @id @default(cuid())
+  title    String
+  caption  String
+  category String // Chambers | Courts | Institutional | Engagements
+  date     String
+  shape    String
+  image    String?
+  sort     Int
+
+  @@index([sort])
+  @@index([category])
+}
+
 model FaqGroup {
   id    String    @id @default(cuid())
   slug  String    @unique
