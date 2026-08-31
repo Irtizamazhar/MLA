@@ -1,5 +1,45 @@
 @import "tailwindcss";
 
+.student-portal-hero-grid {
+  display: grid;
+  align-items: start;
+  gap: 1rem;
+}
+
+.student-portal-hero-visual {
+  position: relative;
+  display: none;
+  width: 100%;
+  min-height: 28rem;
+  isolation: isolate;
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  perspective: 900px;
+}
+
+.student-portal-hero-visual__frame {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 28rem;
+  border: 0;
+  background: transparent;
+  pointer-events: auto;
+  user-select: none;
+  cursor: grab;
+  outline: none;
+  box-shadow: none;
+  filter: contrast(1.1) saturate(0.6);
+}
+
+@media (min-width: 900px) {
+  .student-portal-hero-grid { grid-template-columns: minmax(0, 1.1fr) minmax(20rem, 0.9fr); gap: 2rem; }
+  .student-portal-hero-visual { display: block; }
+}
+
 /* next-themes writes `class="dark"` on <html>; wire that to Tailwind's variant. */
 @custom-variant dark (&:where(.dark, .dark *));
 
