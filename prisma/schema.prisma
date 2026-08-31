@@ -1,9 +1,9 @@
 // MLA Advocates — admin panel datastore.
 //
-// SQLite so the panel runs with no infrastructure to provision; every model
-// below mirrors something the public site already renders, so the seed can
-// reproduce today's pages exactly. Moving to Postgres later is a change to the
-// `datasource` block and a fresh migration — no model edits.
+// MySQL, matching the server already running locally; every model below
+// mirrors something the public site renders, so the seed can reproduce
+// today's pages exactly. Long-form copy is @db.Text because MySQL defaults
+// String to VARCHAR(191), which the bios and captions overrun.
 
 generator client {
   provider = "prisma-client-js"
@@ -11,7 +11,7 @@ generator client {
 }
 
 datasource db {
-  provider = "sqlite"
+  provider = "mysql"
   url      = env("DATABASE_URL")
 }
 
@@ -24,7 +24,7 @@ model SiteSetting {
   wordmarkLead  String
   wordmarkTrail String
   tagline       String
-  description   String
+  description   String @db.Text
   email         String
   phone         String
   linkedin      String
@@ -61,7 +61,7 @@ model PracticeArea {
   id          String  @id @default(cuid())
   slug        String  @unique
   title       String
-  description String
+  description String @db.Text
   icon        String // key into PracticeIcon's glyph registry
   sort        Int
   isVisible   Boolean @default(true)
@@ -73,7 +73,7 @@ model Value {
   id          String @id @default(cuid())
   indexLabel  String
   title       String
-  description String
+  description String @db.Text
   sort        Int
 
   @@index([sort])
@@ -95,7 +95,7 @@ model Statistic {
 model Principle {
   id   String @id @default(cuid())
   title String
-  text  String
+  text  String @db.Text
   sort  Int
 
   @@index([sort])
@@ -104,7 +104,7 @@ model Principle {
 model Institution {
   id          String @id @default(cuid())
   name        String
-  description String
+  description String @db.Text
   sort        Int
 
   @@index([sort])
@@ -114,7 +114,7 @@ model Institution {
 model PracticeTile {
   id          String @id @default(cuid())
   title       String
-  description String
+  description String @db.Text
   sort        Int
 
   @@index([sort])
@@ -125,7 +125,7 @@ model ContactCard {
   id          String @id @default(cuid())
   indexLabel  String
   title       String
-  description String
+  description String @db.Text
   sort        Int
 
   @@index([sort])
@@ -136,7 +136,7 @@ model LibraryCollection {
   id         String @id @default(cuid())
   indexLabel String
   title      String
-  text       String
+  text       String @db.Text
   icon       String // lucide key: BookOpen | Scale | Landmark
   sort       Int
 
@@ -152,7 +152,7 @@ model Book {
   category    String // Constitutional | Civil | Criminal | Family | Corporate | Procedure
   year        Int
   edition     String
-  description String
+  description String @db.Text
   sort        Int
 
   @@index([sort])
@@ -169,8 +169,8 @@ model TeamMember {
   practice    String
   monogram    String
   image       String?
-  bio         String
-  credentials String
+  bio         String @db.Text
+  credentials String @db.Text
   profileHref String?
   sort        Int
 
@@ -183,7 +183,7 @@ model TeamMember {
 model GalleryItem {
   id       String  @id @default(cuid())
   title    String
-  caption  String
+  caption  String @db.Text
   category String // Chambers | Courts | Institutional | Engagements
   date     String
   shape    String
@@ -209,7 +209,7 @@ model FaqItem {
   groupId     String
   group       FaqGroup @relation(fields: [groupId], references: [id], onDelete: Cascade)
   question    String
-  answer      String
+  answer      String @db.Text
   sort        Int
   isPublished Boolean  @default(true)
 
@@ -223,7 +223,7 @@ model PageContent {
   id      String @id @default(cuid())
   pageKey String
   fieldKey String
-  value   String
+  value   String @db.Text
 
   @@unique([pageKey, fieldKey])
   @@index([pageKey])
@@ -233,7 +233,7 @@ model SeoMeta {
   id          String  @id @default(cuid())
   pageKey     String  @unique
   title       String
-  description String
+  description String @db.Text
   keywords    String // comma separated
   ogImageId   String?
   ogImage     Media?  @relation(fields: [ogImageId], references: [id], onDelete: SetNull)
@@ -265,7 +265,7 @@ model ContactMessage {
   email     String
   phone     String
   area      String
-  message   String
+  message   String @db.Text
   status    String   @default("new") // new | read | replied | archived
   createdAt DateTime @default(now())
 
@@ -304,7 +304,7 @@ model ActivityLog {
   user      AdminUser? @relation(fields: [userId], references: [id], onDelete: SetNull)
   action    String // created | updated | deleted | signed-in
   entity    String
-  summary   String
+  summary   String @db.Text
   createdAt DateTime   @default(now())
 
   @@index([createdAt])
