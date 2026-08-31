@@ -20,11 +20,15 @@ function Logo({ hovered }: { hovered: boolean }) {
   const { scene } = useGLTF(MODEL);
   const spin = useRef<THREE.Group>(null);
 
-  // Only the inner pieces are used here; the ring-text meshes in the file stay
-  // unused because the name is rendered as real HTML instead.
+  // useGLTF caches the loaded scene. Rendering its meshes with <primitive>
+  // REPARENTS them out of that cached scene, so after a client-side navigation
+  // the next mount finds nothing left to draw and the logo goes blank until a
+  // hard refresh. Cloning gives every mount its own copy and leaves the cache
+  // untouched.
   const inner = useMemo(() => {
+    const copy = scene.clone(true);
     const list: THREE.Mesh[] = [];
-    scene.traverse((o) => {
+    copy.traverse((o) => {
       const mesh = o as THREE.Mesh;
       if (mesh.isMesh && mesh.name.startsWith("inner")) list.push(mesh);
     });
