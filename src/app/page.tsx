@@ -10,7 +10,6 @@ import { Hero } from "@/components/sections/Hero";
 import { IntroSection } from "@/components/sections/IntroSection";
 import { PracticeAreas } from "@/components/sections/PracticeAreas";
 import { WhyChooseUs } from "@/components/sections/WhyChooseUs";
-import { Statistics } from "@/components/sections/Statistics";
 import { CursorGlow } from "@/components/ui/CursorGlow";
 import { ScrollProgress } from "@/components/ui/ScrollProgress";
 
@@ -43,7 +42,6 @@ export default function HomePage() {
         <IntroSection />
         <PracticeAreas />
         <WhyChooseUs />
-        <Statistics />
       </main>
 
       {showBackToTop && (
