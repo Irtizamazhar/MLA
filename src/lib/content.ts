@@ -1,8 +1,6 @@
 /**
  * Single source of truth for landing-page copy and navigation.
  *
- * Routes for Team / Gallery are declared here but not yet
- * implemented — the pages land later.
  * Anything marked `ready: false` renders as a link that is visibly present but
  * flagged, so the nav does not silently 404 before those routes exist.
  */
@@ -15,16 +13,16 @@ export type NavItem = {
 
 export const NAV_ITEMS: NavItem[] = [
   { label: "Home", href: "/", ready: true },
-  { label: "Team", href: "/team", ready: false },
+  { label: "Team", href: "/team", ready: true },
   { label: "Portfolio", href: "/portfolio", ready: true },
   { label: "Library", href: "/library", ready: true },
-  { label: "Gallery", href: "/gallery", ready: false },
+  { label: "Gallery", href: "/gallery", ready: true },
   { label: "FAQ", href: "/faq", ready: true },
   { label: "Contact", href: "/contact", ready: true },
 ];
 
 export const FOOTER_LINKS: NavItem[] = [
-  { label: "Team", href: "/team", ready: false },
+  { label: "Team", href: "/team", ready: true },
   { label: "Services", href: "#expertise", ready: true },
   { label: "Library", href: "/library", ready: true },
   { label: "Portfolio", href: "/portfolio", ready: true },
@@ -140,39 +138,6 @@ export const STATS: Stat[] = [
   { id: "clients", value: 500, suffix: "+", label: "Clients Served" },
   { id: "cases", value: 300, suffix: "+", label: "Cases Handled" },
   { id: "satisfaction", value: 95, suffix: "%", label: "Client Satisfaction" },
-];
-
-export type Advocate = {
-  id: string;
-  name: string;
-  position: string;
-  practice: string;
-  /** Two-letter monogram used by the portrait placeholder. */
-  monogram: string;
-};
-
-export const TEAM_PREVIEW: Advocate[] = [
-  {
-    id: "principal",
-    name: "M. L. Ahsan",
-    position: "Founding Partner",
-    practice: "Corporate & Commercial",
-    monogram: "MA",
-  },
-  {
-    id: "litigation-head",
-    name: "Sara Qureshi",
-    position: "Head of Litigation",
-    practice: "Civil & Constitutional",
-    monogram: "SQ",
-  },
-  {
-    id: "counsel",
-    name: "Daniyal Rehman",
-    position: "Senior Counsel",
-    practice: "Criminal Defence",
-    monogram: "DR",
-  },
 ];
 
 export const SITE = {
