@@ -7,7 +7,7 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { useLenis } from "lenis/react";
 
-import { NAV_ITEMS, SITE, type NavItem } from "@/lib/content";
+import { type NavItem } from "@/lib/content";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 // import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { cn } from "@/lib/utils";
@@ -20,13 +20,13 @@ const MlaLogoSpin3D = dynamic(
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-function Wordmark({ onClick }: { onClick?: () => void }) {
+function Wordmark({ onClick, siteName }: { onClick?: () => void; siteName: string }) {
   return (
     <Link
       href="/"
       onClick={onClick}
       className="inline-flex items-center"
-      aria-label={`${SITE.name} — home`}
+      aria-label={`${siteName} — home`}
     >
       <MlaLogoSpin3D className="h-16 w-16" />
     </Link>
@@ -95,7 +95,7 @@ function Hamburger({ open, onToggle }: { open: boolean; onToggle: () => void }) 
   );
 }
 
-export function Navbar() {
+export function Navbar({ items, siteName }: { items: NavItem[]; siteName: string }) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const portalTarget = typeof window === "undefined" ? null : document.body;
@@ -153,7 +153,7 @@ export function Navbar() {
       />
       <div className="shell flex h-full flex-col justify-center pb-16 pt-24">
         <ul className="flex flex-col gap-1">
-          {NAV_ITEMS.map((item, i) => (
+          {items.map((item, i) => (
             <motion.li
               key={item.href}
               initial={{ opacity: 0, y: 26 }}
@@ -213,10 +213,10 @@ export function Navbar() {
         )}
       >
         <nav className="shell flex items-center justify-between gap-6">
-          <Wordmark />
+          <Wordmark siteName={siteName} />
 
           <div className="hidden items-center gap-7 lg:flex">
-            {NAV_ITEMS.map((item) => (
+            {items.map((item) => (
               <NavLink key={item.href} item={item} />
             ))}
           </div>

@@ -1,5 +1,5 @@
-import { Footer } from "@/components/layout/Footer";
-import { Navbar } from "@/components/layout/Navbar";
+import { SiteFooter } from "@/components/layout/SiteFooter";
+import { SiteHeader } from "@/components/layout/SiteHeader";
 import { CursorGlow } from "@/components/ui/CursorGlow";
 import { ScrollProgress } from "@/components/ui/ScrollProgress";
 import { StudentPortal } from "@/components/ui/StudentPortal";
@@ -16,7 +16,7 @@ export default function StudentPage() {
     <>
       <ScrollProgress />
       <CursorGlow />
-      <Navbar />
+      <SiteHeader />
 
       <main id="main" className="relative overflow-hidden pb-16 pt-28 sm:pb-20 sm:pt-32 lg:pt-32">
         <section className="shell !mx-auto w-full max-w-[76rem]">
@@ -40,7 +40,7 @@ export default function StudentPage() {
         </section>
       </main>
 
-      <Footer />
+      <SiteFooter />
     </>
   );
 }

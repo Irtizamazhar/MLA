@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, UserPlus } from "lucide-react";
 
-import { TEAM_MEMBERS, type TeamMember } from "@/lib/team";
+import { type TeamMember } from "@/lib/team";
 import { Reveal } from "@/components/ui/Reveal";
 import { CardLayer, TiltCard } from "@/components/ui/TiltCard";
 
@@ -135,11 +135,11 @@ function MemberCard({ member }: { member: TeamMember }) {
   );
 }
 
-export function TeamRoster() {
+export function TeamRoster({ members }: { members: TeamMember[] }) {
   return (
     <section className="shell !mx-auto mt-16 w-full max-w-[76rem] sm:mt-20 md:mt-24">
       <div className="space-y-6 sm:space-y-8">
-        {TEAM_MEMBERS.map((member, i) => (
+        {members.map((member, i) => (
           <Reveal key={member.id} variant="depth" delay={i * 0.08}>
             <MemberCard member={member} />
           </Reveal>

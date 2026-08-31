@@ -1,5 +1,5 @@
-import { Footer } from "@/components/layout/Footer";
-import { Navbar } from "@/components/layout/Navbar";
+import { SiteFooter } from "@/components/layout/SiteFooter";
+import { SiteHeader } from "@/components/layout/SiteHeader";
 import { FinalCTA } from "@/components/sections/FinalCTA";
 import { PortfolioExpertise } from "@/components/sections/PortfolioExpertise";
 import { PortfolioHero } from "@/components/sections/PortfolioHero";
@@ -60,7 +60,7 @@ export default function PortfolioPage() {
 
       <ScrollProgress />
       <CursorGlow />
-      <Navbar />
+      <SiteHeader />
 
       <main id="main" className="relative overflow-hidden pb-16 pt-20 sm:pb-20 sm:pt-28 lg:pt-24">
         <PortfolioHero />
@@ -69,7 +69,7 @@ export default function PortfolioPage() {
         <FinalCTA />
       </main>
 
-      <Footer />
+      <SiteFooter />
     </>
   );
 }

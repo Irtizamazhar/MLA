@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { Mail, Phone } from "lucide-react";
 
-import { FOOTER_LINKS, SITE } from "@/lib/content";
+import { type NavItem } from "@/lib/content";
+import type { SiteSettings } from "@/lib/cms";
 import { Reveal } from "@/components/ui/Reveal";
 
 /** lucide v1 dropped brand marks, so the LinkedIn glyph is drawn here. */
@@ -35,16 +36,20 @@ function LinkedinIcon({
   );
 }
 
-const CONTACT = [
-  { icon: Mail, value: SITE.email, href: `mailto:${SITE.email}` },
-  { icon: Phone, value: SITE.phone, href: `tel:${SITE.phone.replace(/\s/g, "")}` },
-  { icon: LinkedinIcon, value: SITE.linkedinName, href: SITE.linkedin },
-];
+/** Built per render now, because the values come from the database. */
+function contactFor(site: SiteSettings) {
+  return [
+    { icon: Mail, value: site.email, href: `mailto:${site.email}` },
+    { icon: Phone, value: site.phone, href: `tel:${site.phone.replace(/\s/g, "")}` },
+    { icon: LinkedinIcon, value: site.linkedinName, href: site.linkedin },
+  ];
+}
 
-const SOCIALS = [
+function socialsFor(site: SiteSettings) {
+  return [
   {
     label: "LinkedIn",
-    href: SITE.linkedin,
+      href: site.linkedin,
     glyph: (
       <>
         <rect x="3.5" y="3.5" width="17" height="17" rx="3" />
@@ -75,7 +80,8 @@ const SOCIALS = [
       </>
     ),
   },
-];
+  ];
+}
 
 /** Only real web links leave the site; mailto and tel must stay in the tab. */
 const isExternal = (href: string) => href.startsWith("http");
@@ -87,7 +93,10 @@ function Underline() {
   );
 }
 
-export function Footer() {
+export function Footer({ links, site }: { links: NavItem[]; site: SiteSettings }) {
+  const contact = contactFor(site);
+  const socials = socialsFor(site);
+
   return (
     <footer className="relative overflow-hidden border-t border-line pt-10 sm:pt-12">
       <div
@@ -106,9 +115,9 @@ export function Footer() {
               href="/"
               className="flex items-baseline gap-2 font-display text-lg uppercase tracking-[0.26em] text-ink-strong"
             >
-              <span className="gold-text font-semibold">{SITE.wordmark.lead}</span>
+              <span className="gold-text font-semibold">{site.wordmark.lead}</span>
               <span className="text-[0.78rem] tracking-[0.4em] text-muted">
-                {SITE.wordmark.trail}
+                {site.wordmark.trail}
               </span>
             </Link>
             <p className="mt-6 max-w-sm text-[0.9rem] leading-[1.85] text-muted">
@@ -117,7 +126,7 @@ export function Footer() {
             </p>
 
             <ul className="mt-8 flex items-center gap-3">
-              {SOCIALS.map((social) => (
+              {socials.map((social) => (
                 <li key={social.label}>
                   <Link
                     href={social.href}
@@ -147,7 +156,7 @@ export function Footer() {
           <Reveal delay={0.08}>
             <h3 className="eyebrow text-muted">Quick Links</h3>
             <ul className="mt-6 flex flex-col gap-3.5">
-              {FOOTER_LINKS.map((link) => (
+              {links.map((link) => (
                 <li key={link.label}>
                   {link.ready ? (
                     <Link
@@ -176,7 +185,7 @@ export function Footer() {
           <Reveal delay={0.14}>
             <h3 className="eyebrow text-muted">Contact</h3>
             <ul className="mt-6 flex flex-col gap-4">
-              {CONTACT.map(({ icon: Icon, value, href }) => (
+              {contact.map(({ icon: Icon, value, href }) => (
                 <li key={value} className="flex items-start gap-3 text-[0.9rem] text-muted">
                   <Icon
                     size={15}
@@ -204,9 +213,9 @@ export function Footer() {
 
         <div className="flex flex-col items-center justify-between gap-4 py-8 text-[0.72rem] tracking-[0.06em] text-muted sm:flex-row">
           <p>
-            © {new Date().getFullYear()} {SITE.name}. All rights reserved.
+            © {new Date().getFullYear()} {site.name}. All rights reserved.
           </p>
-          <p className="uppercase tracking-[0.2em]">{SITE.tagline}</p>
+          <p className="uppercase tracking-[0.2em]">{site.tagline}</p>
         </div>
       </div>
     </footer>

@@ -3,7 +3,7 @@
 import { useRef } from "react";
 import { motion, useScroll, useSpring } from "motion/react";
 
-import { VALUES } from "@/lib/content";
+import { type Value } from "@/lib/content";
 import { SectionVisual } from "@/components/three/SectionVisual";
 import { OrbitalRings } from "@/components/ui/OrbitalRings";
 import { Reveal } from "@/components/ui/Reveal";
@@ -15,7 +15,7 @@ import { cn } from "@/lib/utils";
  * A timeline rather than a grid: the gold spine fills as the section is read,
  * which gives four short values a sense of sequence and weight.
  */
-export function WhyChooseUs() {
+export function WhyChooseUs({ values }: { values: Value[] }) {
   const track = useRef<HTMLUListElement>(null);
   const { scrollYProgress } = useScroll({
     target: track,
@@ -68,7 +68,7 @@ export function WhyChooseUs() {
             className="absolute bottom-0 left-1/2 top-0 hidden w-px -translate-x-1/2 origin-top bg-gradient-to-b from-[var(--gold-bright)] via-[var(--gold)] to-transparent lg:block"
           />
 
-          {VALUES.map((value, i) => {
+          {values.map((value, i) => {
             const right = i % 2 === 1;
             return (
               <li

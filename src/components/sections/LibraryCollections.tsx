@@ -2,31 +2,18 @@
 
 import { BookOpen, Landmark, Scale } from "lucide-react";
 
+import type { LibraryCollection } from "@/lib/cms";
 import { Reveal } from "@/components/ui/Reveal";
 import { CardLayer, TiltCard } from "@/components/ui/TiltCard";
 
-const COLLECTIONS = [
-  {
-    title: "Legal References",
-    text: "Core texts and practical reference material for navigating legal questions with care.",
-    icon: BookOpen,
-    index: "01",
-  },
-  {
-    title: "Practice Insights",
-    text: "Guides and explanatory resources shaped around the areas in which we advise clients.",
-    icon: Scale,
-    index: "02",
-  },
-  {
-    title: "Court & Procedure",
-    text: "Useful material on legal process, forums, and the preparation a matter may require.",
-    icon: Landmark,
-    index: "03",
-  },
-];
+/** The icon column stores a key; this is the registry it points into. */
+const ICONS: Record<string, typeof BookOpen> = {
+  BookOpen,
+  Scale,
+  Landmark,
+};
 
-export function LibraryCollections() {
+export function LibraryCollections({ collections }: { collections: LibraryCollection[] }) {
   return (
     <section className="shell !mx-auto mt-10 w-full max-w-[76rem] sm:mt-12 md:mt-14">
       <div className="mb-5 flex items-end justify-between gap-5 sm:mb-7">
@@ -42,8 +29,10 @@ export function LibraryCollections() {
       </div>
 
       <div className="grid grid-cols-3 gap-2.5 sm:gap-4 md:gap-6">
-        {COLLECTIONS.map(({ title, text, icon: Icon, index }, i) => (
-          <Reveal key={title} variant="depth" delay={i * 0.09} className="h-full">
+        {collections.map(({ id, title, text, icon, indexLabel }, i) => {
+          const Icon = ICONS[icon] ?? BookOpen;
+          return (
+          <Reveal key={id} variant="depth" delay={i * 0.09} className="h-full">
             <TiltCard intensity={8} className="h-full">
               {/* Icon, index, title and body each on their own plane, so the
                   card gains interior parallax as it turns. */}
@@ -60,7 +49,7 @@ export function LibraryCollections() {
                   </CardLayer>
 
                   <CardLayer z={12} as="span" className="hidden eyebrow text-[0.6rem] text-muted sm:inline">
-                    {index}
+                    {indexLabel}
                   </CardLayer>
                 </div>
 
@@ -81,7 +70,8 @@ export function LibraryCollections() {
               </div>
             </TiltCard>
           </Reveal>
-        ))}
+          );
+        })}
       </div>
     </section>
   );

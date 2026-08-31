@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { FileText } from "lucide-react";
 
-import { Footer } from "@/components/layout/Footer";
-import { Navbar } from "@/components/layout/Navbar";
+import { getBooks, getLibraryCollections } from "@/lib/cms";
+import { SiteFooter } from "@/components/layout/SiteFooter";
+import { SiteHeader } from "@/components/layout/SiteHeader";
 import { LibraryBooks } from "@/components/sections/LibraryBooks";
 import { LibraryCollections } from "@/components/sections/LibraryCollections";
 import { LibraryHero } from "@/components/sections/LibraryHero";
@@ -10,17 +11,19 @@ import { CursorGlow } from "@/components/ui/CursorGlow";
 import { OrbitalRings } from "@/components/ui/OrbitalRings";
 import { ScrollProgress } from "@/components/ui/ScrollProgress";
 
-export default function LibraryPage() {
+export default async function LibraryPage() {
+  const [books, collections] = await Promise.all([getBooks(), getLibraryCollections()]);
+
   return (
     <>
       <ScrollProgress />
       <CursorGlow />
-      <Navbar />
+      <SiteHeader />
 
       <main id="main" className="relative overflow-hidden pb-16 pt-14 sm:pb-20 sm:pt-16 lg:pt-12">
-        <LibraryHero />
-        <LibraryCollections />
-        <LibraryBooks />
+        <LibraryHero bookCount={books.length} />
+        <LibraryCollections collections={collections} />
+        <LibraryBooks books={books} />
 
         <section className="shell !mx-auto mt-20 w-full max-w-[76rem] sm:mt-24 md:mt-32">
           <div className="relative overflow-hidden rounded-[1.5rem] border border-[var(--gold)]/25 bg-[var(--bg-deep)] px-5 py-9 sm:rounded-[2rem] sm:px-8 sm:py-11 md:px-10 md:py-12">
@@ -56,7 +59,7 @@ export default function LibraryPage() {
         </section>
       </main>
 
-      <Footer />
+      <SiteFooter />
     </>
   );
 }

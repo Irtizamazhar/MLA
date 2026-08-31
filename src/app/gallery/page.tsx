@@ -1,5 +1,6 @@
-import { Footer } from "@/components/layout/Footer";
-import { Navbar } from "@/components/layout/Navbar";
+import { getGalleryItems } from "@/lib/cms";
+import { SiteFooter } from "@/components/layout/SiteFooter";
+import { SiteHeader } from "@/components/layout/SiteHeader";
 import { GalleryGrid } from "@/components/sections/GalleryGrid";
 import { GalleryHero } from "@/components/sections/GalleryHero";
 import { CursorGlow } from "@/components/ui/CursorGlow";
@@ -12,19 +13,21 @@ export const metadata = {
   description: GALLERY_INTRO.description,
 };
 
-export default function GalleryPage() {
+export default async function GalleryPage() {
+  const plates = await getGalleryItems();
+
   return (
     <>
       <ScrollProgress />
       <CursorGlow />
-      <Navbar />
+      <SiteHeader />
 
       <main id="main" className="relative overflow-hidden pb-16 pt-20 sm:pb-20 sm:pt-28 lg:pt-24">
-        <GalleryHero />
-        <GalleryGrid />
+        <GalleryHero plateCount={plates.length} />
+        <GalleryGrid plates={plates} />
       </main>
 
-      <Footer />
+      <SiteFooter />
     </>
   );
 }

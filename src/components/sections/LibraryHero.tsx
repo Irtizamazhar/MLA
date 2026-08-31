@@ -1,6 +1,6 @@
 "use client";
 
-import { BOOK_CATEGORIES, LIBRARY_BOOKS } from "@/lib/library";
+import { BOOK_CATEGORIES } from "@/lib/library";
 import { SectionVisual } from "@/components/three/SectionVisual";
 import { AnimatedText } from "@/components/ui/AnimatedText";
 import { GoldDust } from "@/components/ui/GoldDust";
@@ -12,12 +12,16 @@ import { CardLayer, TiltCard } from "@/components/ui/TiltCard";
  * Counted from the collection itself rather than typed out, so the note cannot
  * claim a shelf size the grid below does not actually hold.
  */
-const FACTS = [
-  { id: "titles", value: LIBRARY_BOOKS.length, label: "Titles held" },
-  { id: "areas", value: BOOK_CATEGORIES.length, label: "Areas covered" },
-];
+function factsFor(bookCount: number) {
+  return [
+    { id: "titles", value: bookCount, label: "Titles held" },
+    { id: "areas", value: BOOK_CATEGORIES.length, label: "Areas covered" },
+  ];
+}
 
-export function LibraryHero() {
+export function LibraryHero({ bookCount }: { bookCount: number }) {
+  const facts = factsFor(bookCount);
+
   return (
     <section className="relative overflow-hidden pb-6">
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
@@ -81,7 +85,7 @@ export function LibraryHero() {
                 </CardLayer>
 
                 <CardLayer z={40} hoverZ={68} className="mt-6 flex gap-8">
-                  {FACTS.map((fact) => (
+                  {facts.map((fact) => (
                     <span key={fact.id} className="flex flex-col">
                       <span className="gold-text font-display text-2xl leading-none tabular-nums sm:text-3xl">
                         {fact.value}

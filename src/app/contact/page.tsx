@@ -1,7 +1,7 @@
 import Link from "next/link";
 
-import { Footer } from "@/components/layout/Footer";
-import { Navbar } from "@/components/layout/Navbar";
+import { SiteFooter } from "@/components/layout/SiteFooter";
+import { SiteHeader } from "@/components/layout/SiteHeader";
 import { ConsultForm } from "@/components/ui/ConsultForm";
 import { CursorGlow } from "@/components/ui/CursorGlow";
 import { ScrollProgress } from "@/components/ui/ScrollProgress";
@@ -11,7 +11,7 @@ export default function ContactPage() {
     <>
       <ScrollProgress />
       <CursorGlow />
-      <Navbar />
+      <SiteHeader />
 
       <main id="main" className="relative overflow-hidden pb-16 pt-20 sm:pb-20 sm:pt-28 lg:pt-24">
         <section className="shell !mx-auto w-full max-w-[76rem]">
@@ -100,7 +100,7 @@ export default function ContactPage() {
         </section>
       </main>
 
-      <Footer />
+      <SiteFooter />
     </>
   );
 }

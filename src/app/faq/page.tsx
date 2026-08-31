@@ -1,11 +1,12 @@
 import Link from "next/link";
 
-import { Footer } from "@/components/layout/Footer";
-import { Navbar } from "@/components/layout/Navbar";
+import { SiteFooter } from "@/components/layout/SiteFooter";
+import { SiteHeader } from "@/components/layout/SiteHeader";
 import { CursorGlow } from "@/components/ui/CursorGlow";
 import { FaqSearch } from "@/components/ui/FaqSearch";
 import { ScrollProgress } from "@/components/ui/ScrollProgress";
-import { FAQ_GROUPS } from "@/lib/faq";
+import { getFaqGroups } from "@/lib/cms";
+import type { FaqGroup } from "@/lib/faq";
 
 export const metadata = {
   title: "Frequently Asked Questions — MLA Advocates",
@@ -18,11 +19,11 @@ export const metadata = {
  * expandable rows in search results, which is most of the reason this page
  * earns its place.
  */
-function faqJsonLd() {
+function faqJsonLd(groups: FaqGroup[]) {
   const data = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: FAQ_GROUPS.flatMap((group) =>
+    mainEntity: groups.flatMap((group) =>
       group.items.map((item) => ({
         "@type": "Question",
         name: item.question,
@@ -38,17 +39,19 @@ function faqJsonLd() {
   return JSON.stringify(data).replace(/</g, "\\u003c");
 }
 
-export default function FaqPage() {
+export default async function FaqPage() {
+  const groups = await getFaqGroups();
+
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: faqJsonLd() }}
+        dangerouslySetInnerHTML={{ __html: faqJsonLd(groups) }}
       />
 
       <ScrollProgress />
       <CursorGlow />
-      <Navbar />
+      <SiteHeader />
 
       <main id="main" className="relative overflow-hidden pb-16 pt-20 sm:pb-20 sm:pt-28 lg:pt-24">
         <section className="shell !mx-auto w-full max-w-[76rem]">
@@ -71,7 +74,7 @@ export default function FaqPage() {
         </section>
 
         <section className="shell !mx-auto mt-14 w-full max-w-[76rem] sm:mt-16">
-          <FaqSearch groups={FAQ_GROUPS} />
+          <FaqSearch groups={groups} />
         </section>
 
         <section className="shell !mx-auto mt-20 w-full max-w-[76rem] sm:mt-24 md:mt-32">
@@ -95,7 +98,7 @@ export default function FaqPage() {
         </section>
       </main>
 
-      <Footer />
+      <SiteFooter />
     </>
   );
 }

@@ -7,14 +7,15 @@ import { HeroStage } from "@/components/three/HeroStage";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 import { AnimatedText } from "@/components/ui/AnimatedText";
 import { useIntroReady } from "@/lib/intro";
-import { SITE, STATS } from "@/lib/content";
+import { type Stat } from "@/lib/content";
+import type { SiteSettings } from "@/lib/cms";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
 const HIDDEN = { opacity: 0, y: 24, filter: "blur(8px)" };
 const SHOWN = { opacity: 1, y: 0, filter: "blur(0px)" };
 
-export function Hero() {
+export function Hero({ site, stats }: { site: SiteSettings; stats: Stat[] }) {
   const ref = useRef<HTMLElement>(null);
   const ready = useIntroReady();
 
@@ -49,7 +50,7 @@ export function Hero() {
         >
           <motion.div {...rise(0.12)} className="flex items-center gap-3.5">
             <span className="h-px w-10 bg-[var(--gold)]" />
-            <span className="eyebrow text-[var(--gold)]">{SITE.name}</span>
+            <span className="eyebrow text-[var(--gold)]">{site.name}</span>
           </motion.div>
 
           {/* Word-by-word, each word rotating up out of its own line box. */}
@@ -69,7 +70,7 @@ export function Hero() {
             {...rise(0.95)}
             className="mt-6 max-w-xl text-base leading-7 text-muted sm:mt-8 sm:text-[1.02rem] sm:leading-[1.85]"
           >
-            {SITE.description}
+            {site.description}
           </motion.p>
 
           <motion.div {...rise(1.15)} className="mt-8 flex flex-wrap items-center gap-3 sm:mt-11 sm:gap-4">
@@ -86,7 +87,7 @@ export function Hero() {
             {...rise(1.4)}
             className="mt-9 grid grid-cols-3 gap-3 border-t border-line pt-5 sm:mt-14 sm:flex sm:flex-wrap sm:items-center sm:gap-x-10 sm:gap-y-4 sm:pt-7"
           >
-            {STATS.slice(0, 3).map((stat) => (
+            {stats.slice(0, 3).map((stat) => (
               <div key={stat.id} className="flex min-w-0 flex-col gap-0.5 sm:flex-row sm:items-baseline sm:gap-2.5">
                 <dt className="font-display text-lg text-[var(--gold)] sm:text-xl">
                   {stat.value}

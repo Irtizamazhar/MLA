@@ -1,6 +1,6 @@
 "use client";
 
-import { GALLERY_CATEGORIES, GALLERY_INTRO, GALLERY_ITEMS } from "@/lib/gallery";
+import { GALLERY_CATEGORIES, GALLERY_INTRO } from "@/lib/gallery";
 import { SectionVisual } from "@/components/three/SectionVisual";
 import { AnimatedText } from "@/components/ui/AnimatedText";
 import { GoldDust } from "@/components/ui/GoldDust";
@@ -12,12 +12,16 @@ import { CardLayer, TiltCard } from "@/components/ui/TiltCard";
  * Counted from the wall itself, so the figures cannot claim a collection larger
  * than the grid below actually holds.
  */
-const FACTS = [
-  { id: "plates", value: GALLERY_ITEMS.length, label: "Plates" },
-  { id: "sets", value: GALLERY_CATEGORIES.length, label: "Sets" },
-];
+function factsFor(plateCount: number) {
+  return [
+    { id: "plates", value: plateCount, label: "Plates" },
+    { id: "sets", value: GALLERY_CATEGORIES.length, label: "Sets" },
+  ];
+}
 
-export function GalleryHero() {
+export function GalleryHero({ plateCount }: { plateCount: number }) {
+  const facts = factsFor(plateCount);
+
   return (
     <section className="relative overflow-hidden pb-6 pt-14 sm:pt-16 lg:pt-12">
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
@@ -80,7 +84,7 @@ export function GalleryHero() {
                 </CardLayer>
 
                 <CardLayer z={40} hoverZ={68} className="mt-6 flex gap-8">
-                  {FACTS.map((fact) => (
+                  {facts.map((fact) => (
                     <span key={fact.id} className="flex flex-col">
                       <span className="gold-text font-display text-2xl leading-none tabular-nums sm:text-3xl">
                         {fact.value}

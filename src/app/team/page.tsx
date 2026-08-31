@@ -1,12 +1,13 @@
-import { Footer } from "@/components/layout/Footer";
-import { Navbar } from "@/components/layout/Navbar";
+import { SiteFooter } from "@/components/layout/SiteFooter";
+import { SiteHeader } from "@/components/layout/SiteHeader";
 import { FinalCTA } from "@/components/sections/FinalCTA";
 import { TeamHero } from "@/components/sections/TeamHero";
 import { TeamRoster } from "@/components/sections/TeamRoster";
 import { CursorGlow } from "@/components/ui/CursorGlow";
 import { ScrollProgress } from "@/components/ui/ScrollProgress";
 import { SITE } from "@/lib/content";
-import { TEAM_INTRO, TEAM_MEMBERS } from "@/lib/team";
+import { getTeamMembers } from "@/lib/cms";
+import { TEAM_INTRO, type TeamMember } from "@/lib/team";
 
 export const metadata = {
   title: `Our People — ${SITE.name}`,
@@ -17,7 +18,7 @@ export const metadata = {
  * schema.org markup for the practice and the counsel it employs, so the page is
  * read as a firm's roster rather than as another page of copy.
  */
-function teamJsonLd() {
+function teamJsonLd(members: TeamMember[]) {
   const data = {
     "@context": "https://schema.org",
     "@type": "LegalService",
@@ -29,7 +30,7 @@ function teamJsonLd() {
       addressLocality: "Islamabad",
       addressCountry: "PK",
     },
-    employee: TEAM_MEMBERS.map((member) => ({
+    employee: members.map((member) => ({
       "@type": "Person",
       name: member.name,
       jobTitle: member.position,
@@ -41,25 +42,27 @@ function teamJsonLd() {
   return JSON.stringify(data).replace(/</g, "\u003c");
 }
 
-export default function TeamPage() {
+export default async function TeamPage() {
+  const members = await getTeamMembers();
+
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: teamJsonLd() }}
+        dangerouslySetInnerHTML={{ __html: teamJsonLd(members) }}
       />
 
       <ScrollProgress />
       <CursorGlow />
-      <Navbar />
+      <SiteHeader />
 
       <main id="main" className="relative overflow-hidden pb-16 pt-20 sm:pb-20 sm:pt-28 lg:pt-24">
-        <TeamHero />
-        <TeamRoster />
+        <TeamHero published={members.length} />
+        <TeamRoster members={members} />
         <FinalCTA />
       </main>
 
-      <Footer />
+      <SiteFooter />
     </>
   );
 }

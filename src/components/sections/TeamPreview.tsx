@@ -3,7 +3,7 @@
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 
-import { TEAM_MEMBERS, type TeamMember } from "@/lib/team";
+import { type TeamMember } from "@/lib/team";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { CardLayer, TiltCard } from "@/components/ui/TiltCard";
@@ -40,10 +40,10 @@ function Portrait({ member }: { member: TeamMember }) {
   );
 }
 
-export function TeamPreview() {
+export function TeamPreview({ members }: { members: TeamMember[] }) {
   // The grid is sized to what is published: one card should not sit at a
   // third of the width waiting for colleagues that have not been added yet.
-  const single = TEAM_MEMBERS.length === 1;
+  const single = members.length === 1;
 
   return (
     <section id="team" className="relative py-28 lg:py-36">
@@ -72,7 +72,7 @@ export function TeamPreview() {
             single ? "max-w-[17rem] grid-cols-1" : "grid-cols-3",
           )}
         >
-          {TEAM_MEMBERS.map((member, i) => (
+          {members.map((member, i) => (
             <Reveal key={member.id} variant="depth" delay={i * 0.1}>
               <TiltCard intensity={8}>
                 <div className="transform-3d p-2.5 sm:p-4 md:p-5">

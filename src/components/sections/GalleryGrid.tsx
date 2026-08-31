@@ -6,7 +6,6 @@ import { ArrowLeft, ArrowRight, Expand, X } from "lucide-react";
 
 import {
   GALLERY_CATEGORIES,
-  GALLERY_ITEMS,
   type GalleryCategory,
   type GalleryItem,
 } from "@/lib/gallery";
@@ -178,16 +177,16 @@ function Lightbox({
   );
 }
 
-export function GalleryGrid() {
+export function GalleryGrid({ plates }: { plates: GalleryItem[] }) {
   const [filter, setFilter] = useState<Filter>("All");
   const [open, setOpen] = useState<number | null>(null);
 
   const items = useMemo(
     () =>
       filter === "All"
-        ? GALLERY_ITEMS
-        : GALLERY_ITEMS.filter((item) => item.category === filter),
-    [filter],
+        ? plates
+        : plates.filter((item) => item.category === filter),
+    [filter, plates],
   );
 
   // Wraps at both ends, so the arrows never dead-end mid-collection.

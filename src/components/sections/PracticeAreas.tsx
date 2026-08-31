@@ -2,13 +2,13 @@
 
 import { ArrowUpRight } from "lucide-react";
 
-import { PRACTICE_AREAS } from "@/lib/content";
+import { type PracticeArea } from "@/lib/content";
 import { PracticeIcon } from "@/components/ui/PracticeIcon";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { CardLayer, TiltCard } from "@/components/ui/TiltCard";
 
-export function PracticeAreas() {
+export function PracticeAreas({ areas }: { areas: PracticeArea[] }) {
   return (
     <section id="expertise" className="relative py-28 lg:py-36">
       <div
@@ -31,7 +31,7 @@ export function PracticeAreas() {
         />
 
         <div className="mt-16 grid grid-cols-2 gap-2.5 sm:gap-5 lg:grid-cols-3 lg:gap-6">
-          {PRACTICE_AREAS.map((area, i) => (
+          {areas.map((area, i) => (
             <Reveal
               key={area.id}
               variant="depth"

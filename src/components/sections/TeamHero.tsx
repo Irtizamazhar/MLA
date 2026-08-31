@@ -1,14 +1,14 @@
 "use client";
 
-import { TEAM_INTRO, TEAM_MEMBERS } from "@/lib/team";
+import { TEAM_INTRO } from "@/lib/team";
 import { SectionVisual } from "@/components/three/SectionVisual";
 import { AnimatedText } from "@/components/ui/AnimatedText";
 import { GoldDust } from "@/components/ui/GoldDust";
 import { OrbitalRings } from "@/components/ui/OrbitalRings";
 import { Reveal } from "@/components/ui/Reveal";
 
-export function TeamHero() {
-  const published = TEAM_MEMBERS.length;
+export function TeamHero({ published }: { published: number }) {
+
 
   return (
     <section className="relative overflow-hidden pb-6 pt-14 sm:pt-16 lg:pt-12">

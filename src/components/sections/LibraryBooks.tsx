@@ -4,7 +4,6 @@ import { useMemo, useState } from "react";
 
 import {
   BOOK_CATEGORIES,
-  LIBRARY_BOOKS,
   type Book,
   type BookCategory,
 } from "@/lib/library";
@@ -78,12 +77,12 @@ function BookCard({ book }: { book: Book }) {
   );
 }
 
-export function LibraryBooks() {
+export function LibraryBooks({ books: all }: { books: Book[] }) {
   const [filter, setFilter] = useState<Filter>("All");
 
   const books = useMemo(
-    () => (filter === "All" ? LIBRARY_BOOKS : LIBRARY_BOOKS.filter((b) => b.category === filter)),
-    [filter],
+    () => (filter === "All" ? all : all.filter((b) => b.category === filter)),
+    [filter, all],
   );
 
   const filters: Filter[] = ["All", ...BOOK_CATEGORIES];
