@@ -2,6 +2,7 @@
 
 import { createPortal } from "react-dom";
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { useLenis } from "lenis/react";
@@ -11,6 +12,12 @@ import { MagneticButton } from "@/components/ui/MagneticButton";
 // import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { cn } from "@/lib/utils";
 
+// WebGL cannot server-render, so the mark loads on the client only.
+const MlaLogoSpin3D = dynamic(
+  () => import("@/components/layout/MlaLogoSpin3D").then((m) => m.MlaLogoSpin3D),
+  { ssr: false },
+);
+
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 function Wordmark({ onClick }: { onClick?: () => void }) {
@@ -18,13 +25,10 @@ function Wordmark({ onClick }: { onClick?: () => void }) {
     <Link
       href="/"
       onClick={onClick}
-      className="group flex items-baseline gap-2 font-display text-[1.0625rem] uppercase tracking-[0.26em] text-ink-strong"
+      className="inline-flex items-center"
       aria-label={`${SITE.name} — home`}
     >
-      <span className="gold-text font-semibold">{SITE.wordmark.lead}</span>
-      <span className="text-[0.78rem] tracking-[0.4em] text-muted transition-colors duration-500 group-hover:text-ink">
-        {SITE.wordmark.trail}
-      </span>
+      <MlaLogoSpin3D className="h-16 w-16" />
     </Link>
   );
 }
@@ -61,6 +65,8 @@ function NavLink({ item, onNavigate }: { item: NavItem; onNavigate?: () => void 
 }
 
 function Hamburger({ open, onToggle }: { open: boolean; onToggle: () => void }) {
+  // NOTE: this string was missing a space before `bg-current`, which made the
+  // three bars invisible. Fixed.
   const bar = "absolute left-1/2 h-px w-5 -translate-x-1/2 bg-current";
   return (
     <button
@@ -202,8 +208,8 @@ export function Navbar() {
         className={cn(
           "fixed inset-x-0 top-0 z-[60] transition-[background-color,border-color,backdrop-filter,padding] duration-700 ease-[var(--ease-lux)]",
           scrolled
-            ? "border-b border-[var(--glass-line)] bg-[var(--glass)] py-2.5 backdrop-blur-xl backdrop-saturate-150"
-            : "border-b border-transparent bg-transparent py-5",
+            ? "border-b border-[var(--glass-line)] bg-[var(--glass)] py-2 backdrop-blur-xl backdrop-saturate-150"
+            : "border-b border-transparent bg-transparent py-3",
         )}
       >
         <nav className="shell flex items-center justify-between gap-6">
