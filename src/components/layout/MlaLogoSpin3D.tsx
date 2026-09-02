@@ -26,13 +26,24 @@ const SPIN_SPEED = 0.85; // radians per second
 function Reflections() {
   const { gl, scene } = useThree();
   useEffect(() => {
+    // Bail out if the context is already gone (StrictMode remount, tab resume).
+    if (gl.getContext()?.isContextLost?.()) return;
+
     const pmrem = new THREE.PMREMGenerator(gl);
-    const env = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-    scene.environment = env;
+    const room = new RoomEnvironment();
+    const target = pmrem.fromScene(room, 0.04);
+    scene.environment = target.texture;
+
     return () => {
       scene.environment = null;
-      env.dispose();
+      target.dispose();
       pmrem.dispose();
+      room.traverse((o) => {
+        const m = o as THREE.Mesh;
+        if (m.geometry) m.geometry.dispose();
+        if (Array.isArray(m.material)) m.material.forEach((x) => x.dispose());
+        else if (m.material) m.material.dispose();
+      });
     };
   }, [gl, scene]);
   return null;
@@ -43,16 +54,32 @@ function Reflections() {
  * remounts on every navigation and the old context is not reclaimed promptly,
  * so the cap is reached and further contexts are refused. Handing it back on
  * unmount keeps the count flat.
+ *
+ * The release is deferred by one macrotask. React StrictMode double-invokes
+ * effects in development (mount, unmount, mount) and a fast client-side
+ * navigation can remount before the browser has torn anything down. In both
+ * cases the remount cancels the pending release, so the context survives.
+ * Without this, the second mount runs against a dead context and every shader
+ * compile fails with GL_INVALID_OPERATION (1282).
  */
 function ReleaseContext() {
   const { gl } = useThree();
-  useEffect(
-    () => () => {
-      gl.forceContextLoss();
-      gl.dispose();
-    },
-    [gl],
-  );
+  useEffect(() => {
+    const pending = (gl as unknown as { __releaseTimer?: number }).__releaseTimer;
+    if (pending) {
+      clearTimeout(pending);
+      (gl as unknown as { __releaseTimer?: number }).__releaseTimer = undefined;
+    }
+
+    return () => {
+      const timer = window.setTimeout(() => {
+        if (gl.getContext()?.isContextLost?.()) return;
+        gl.forceContextLoss();
+        gl.dispose();
+      }, 0);
+      (gl as unknown as { __releaseTimer?: number }).__releaseTimer = timer;
+    };
+  }, [gl]);
   return null;
 }
 
@@ -130,4 +157,3 @@ export function MlaLogoSpin3D({ className = "" }: { className?: string }) {
 useGLTF.preload(MODEL);
 
 export default MlaLogoSpin3D;
-
