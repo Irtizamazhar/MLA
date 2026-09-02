@@ -22,7 +22,7 @@ export default async function GalleryPage() {
       <CursorGlow />
       <SiteHeader />
 
-      <main id="main" className="relative overflow-hidden pb-16 pt-20 sm:pb-20 sm:pt-28 lg:pt-24">
+      <main id="main" className="relative overflow-hidden pb-16 pt-20 sm:pb-20 sm:pt-24 lg:pt-24">
         <GalleryHero plateCount={plates.length} />
         <GalleryGrid plates={plates} />
       </main>
@@ -31,3 +31,5 @@ export default async function GalleryPage() {
     </>
   );
 }
+
+

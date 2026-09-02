@@ -1,4 +1,4 @@
-﻿export type Role = "student" | "intern";
+export type Role = "student" | "intern";
 
 /**
  * Roster comes from env vars so it can change without a code edit.

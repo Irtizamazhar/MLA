@@ -25,7 +25,7 @@ export type TeamMember = {
 };
 
 export const TEAM_INTRO = {
-  eyebrow: "Our People",
+  eyebrow: "The Chambers",
   title: "The counsel behind the practice",
   accent: ["counsel"],
   description:
@@ -53,3 +53,4 @@ export const TEAM_MEMBERS: TeamMember[] = [
     profileHref: "/portfolio",
   },
 ];
+

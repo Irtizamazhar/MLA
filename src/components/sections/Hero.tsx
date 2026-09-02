@@ -122,3 +122,4 @@ export function Hero({ site, stats }: { site: SiteSettings; stats: Stat[] }) {
     </section>
   );
 }
+

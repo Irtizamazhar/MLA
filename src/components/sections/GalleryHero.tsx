@@ -23,7 +23,7 @@ export function GalleryHero({ plateCount }: { plateCount: number }) {
   const facts = factsFor(plateCount);
 
   return (
-    <section className="relative overflow-hidden pb-6 pt-14 sm:pt-16 lg:pt-12">
+    <section className="relative overflow-hidden pb-6">
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
         <div className="absolute left-1/2 top-0 h-80 w-80 -translate-x-1/2 rounded-full bg-[var(--gold)]/10 blur-[150px]" />
         <div className="absolute bottom-0 left-0 h-72 w-72 rounded-full bg-[var(--gold)]/8 blur-[120px]" />
@@ -42,7 +42,7 @@ export function GalleryHero({ plateCount }: { plateCount: number }) {
       <GoldDust density={0.6} />
 
       <div className="shell !mx-auto relative w-full max-w-[76rem]">
-        <div className="mb-6 sm:mb-8">
+        <div className="mb-5 flex items-center gap-4 sm:mb-6">
           <div className="inline-block">
             <span className="eyebrow text-[var(--gold)]">{GALLERY_INTRO.eyebrow}</span>
             <div className="mt-3 h-px w-10 bg-[var(--gold)]/50" />
@@ -103,3 +103,6 @@ export function GalleryHero({ plateCount }: { plateCount: number }) {
     </section>
   );
 }
+
+
+

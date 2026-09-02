@@ -32,7 +32,7 @@ export const GALLERY_CATEGORIES: readonly GalleryCategory[] = [
 ];
 
 export const GALLERY_INTRO = {
-  eyebrow: "Gallery",
+  eyebrow: "The Record",
   title: "The practice, as it is worked",
   accent: ["worked"],
   description:
@@ -149,3 +149,4 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     shape: "wide",
   },
 ];
+

@@ -58,19 +58,131 @@ function Figure({
   );
 }
 
+/* ------------------------------------------------------------ gold plating */
+
+/**
+ * The plate the card is cut from. A dark bevelled face with a lit top edge and
+ * a shadowed bottom edge — that pairing is what reads as machined metal rather
+ * than a flat panel with a border drawn on it.
+ */
+function CardPlate() {
+  return (
+    <span
+      aria-hidden
+      className="pointer-events-none absolute inset-0 rounded-2xl"
+      style={{
+        background:
+          "linear-gradient(160deg, color-mix(in oklab, var(--gold) 8%, var(--bg-elev)) 0%, var(--bg-deep) 50%, #04060b 100%)",
+        boxShadow: [
+          "inset 0 1px 0 color-mix(in oklab, var(--gold-bright) 30%, transparent)",
+          "inset 0 -1px 0 rgba(0,0,0,0.92)",
+          "inset 1px 0 0 color-mix(in oklab, var(--gold) 12%, transparent)",
+          "inset -1px 0 0 rgba(0,0,0,0.8)",
+          "inset 0 0 60px rgba(0,0,0,0.6)",
+        ].join(", "),
+      }}
+    />
+  );
+}
+
+/** The brushed-gold edge, uneven so it catches light like real metal. */
+function GoldEdge({ radius = "1rem" }: { radius?: string }) {
+  return (
+    <span
+      aria-hidden
+      className="pointer-events-none absolute inset-0 opacity-70 transition-opacity duration-700 ease-[var(--ease-lux)] group-hover:opacity-100"
+      style={{
+        borderRadius: radius,
+        padding: "1px",
+        background:
+          "linear-gradient(145deg, color-mix(in oklab, var(--gold-bright) 85%, transparent), color-mix(in oklab, var(--gold) 26%, transparent) 26%, transparent 48%, color-mix(in oklab, var(--gold) 24%, transparent) 72%, color-mix(in oklab, var(--gold-bright) 65%, transparent))",
+        WebkitMask: "linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0)",
+        WebkitMaskComposite: "xor",
+        maskComposite: "exclude",
+      }}
+    />
+  );
+}
+
+/** A second hairline set in from the edge: two rules is what makes it read as a plate. */
+function InnerRule() {
+  return (
+    <span
+      aria-hidden
+      className="pointer-events-none absolute inset-[5px] rounded-[0.8rem] border border-[var(--gold)]/22 transition-colors duration-700 ease-[var(--ease-lux)] group-hover:border-[var(--gold-bright)]/45"
+    />
+  );
+}
+
+/** Corner ticks rather than a full frame — the detail, not the enclosure. */
+function GoldCorners() {
+  const outer =
+    "pointer-events-none absolute h-5 w-5 border-[var(--gold)]/60 transition-all duration-700 ease-[var(--ease-lux)] group-hover:h-6 group-hover:w-6 group-hover:border-[var(--gold-bright)]/95";
+  const inner =
+    "pointer-events-none absolute h-2 w-2 border-[var(--gold-bright)]/0 transition-all duration-700 ease-[var(--ease-lux)] group-hover:border-[var(--gold-bright)]/55";
+  return (
+    <span aria-hidden>
+      <span className={`${outer} left-2 top-2 border-l border-t`} />
+      <span className={`${outer} right-2 top-2 border-r border-t`} />
+      <span className={`${outer} bottom-2 left-2 border-b border-l`} />
+      <span className={`${outer} bottom-2 right-2 border-b border-r`} />
+
+      <span className={`${inner} left-3.5 top-3.5 border-l border-t`} />
+      <span className={`${inner} right-3.5 top-3.5 border-r border-t`} />
+      <span className={`${inner} bottom-3.5 left-3.5 border-b border-l`} />
+      <span className={`${inner} bottom-3.5 right-3.5 border-b border-r`} />
+    </span>
+  );
+}
+
+/** A band of light crossing the plate on hover. Skipped under reduced motion. */
+function Sheen() {
+  return (
+    <span
+      aria-hidden
+      className="pointer-events-none absolute inset-0 overflow-hidden rounded-2xl motion-reduce:hidden"
+    >
+      <span
+        className="absolute -inset-y-8 -left-1/3 w-1/3 -translate-x-full rotate-12 opacity-0 transition-all duration-[1100ms] ease-[var(--ease-lux)] group-hover:translate-x-[420%] group-hover:opacity-100"
+        style={{
+          background:
+            "linear-gradient(90deg, transparent, color-mix(in oklab, var(--gold-bright) 16%, transparent), transparent)",
+        }}
+      />
+    </span>
+  );
+}
+
 /**
  * Portrait plate. The photograph, the monogram and the credential each sit on
  * their own depth plane, so the card gains interior parallax as it turns rather
- * than reading as one flat image that merely rotates.
+ * than reading as one flat image that merely rotates. The plate, the two gold
+ * rules and the corner ticks sit behind all of it, giving the card an edge that
+ * has thickness instead of a single drawn line.
  */
 function PortraitCard() {
   return (
-    <TiltCard intensity={9}>
+    <TiltCard
+      intensity={9}
+      className="shadow-[0_2px_4px_rgba(0,0,0,0.62),0_18px_40px_-18px_rgba(0,0,0,0.9)] transition-shadow duration-700 ease-[var(--ease-lux)] hover:shadow-[0_3px_6px_rgba(0,0,0,0.68),0_26px_54px_-20px_rgba(0,0,0,0.95),0_40px_92px_-42px_color-mix(in_oklab,var(--gold)_62%,transparent)]"
+    >
       <div className="relative transform-3d p-3 sm:p-4">
+        <CardPlate />
+        <GoldEdge radius="1rem" />
+        <InnerRule />
+        <GoldCorners />
+        <Sheen />
+
         <CardLayer z={14} hoverZ={30}>
-          <div className="relative aspect-[4/5] w-full overflow-hidden rounded-xl border border-line">
+          <div
+            className="relative aspect-[4/5] w-full overflow-hidden rounded-xl border border-[var(--gold)]/25 transition-colors duration-700 ease-[var(--ease-lux)] group-hover:border-[var(--gold)]/45"
+            style={{
+              boxShadow:
+                "inset 0 1px 0 color-mix(in oklab, var(--gold-bright) 20%, transparent), 0 12px 30px -14px rgba(0,0,0,0.92)",
+            }}
+          >
             <Image
-              src="/personal-image.jpg"
+              src="/portfolio-portrait.jpg"
               alt={PORTFOLIO_PROFILE.name + ", " + PORTFOLIO_PROFILE.title}
               fill
               priority
@@ -86,6 +198,12 @@ function PortraitCard() {
               }}
             />
             <div className="grain pointer-events-none absolute inset-0" />
+
+            {/* Inset hairline: the plate around the photograph itself. */}
+            <span
+              aria-hidden
+              className="pointer-events-none absolute inset-[7px] rounded-[0.4rem] border border-[var(--gold)]/28 transition-colors duration-700 ease-[var(--ease-lux)] group-hover:border-[var(--gold-bright)]/50"
+            />
             <span className="absolute inset-x-5 bottom-5 h-px bg-[var(--gold)]/45" />
           </div>
         </CardLayer>
@@ -93,7 +211,7 @@ function PortraitCard() {
         <CardLayer
           z={44}
           hoverZ={78}
-          className="absolute left-0 top-7 rounded-r-full border border-[var(--gold)]/45 bg-[var(--bg-deep)]/90 px-4 py-2 backdrop-blur-sm"
+          className="absolute left-0 top-7 rounded-r-full border border-[var(--gold)]/45 bg-[var(--bg-deep)]/90 px-4 py-2 backdrop-blur-sm transition-colors duration-700 ease-[var(--ease-lux)] group-hover:border-[var(--gold-bright)]/80"
           as="span"
         >
           <span className="font-display text-sm tracking-[0.22em] text-[var(--gold)]">
@@ -101,7 +219,12 @@ function PortraitCard() {
           </span>
         </CardLayer>
 
-        <CardLayer z={30} hoverZ={54} className="px-1 pb-1 pt-4 sm:px-2 sm:pt-5">
+        <CardLayer z={30} hoverZ={54} className="relative px-1 pb-1 pt-4 sm:px-2 sm:pt-5">
+          {/* Nameplate rule: draws itself out in gold as the card is hovered. */}
+          <span
+            aria-hidden
+            className="mb-3 block h-px w-8 origin-left bg-[var(--gold)]/45 transition-all duration-700 ease-[var(--ease-lux)] group-hover:w-14 group-hover:bg-[var(--gold-bright)]/80"
+          />
           <p className="font-display text-lg leading-tight text-ink-strong sm:text-xl">
             {PORTFOLIO_PROFILE.title}
           </p>
@@ -119,7 +242,7 @@ export function PortfolioHero() {
   const inView = useInView(band, { once: true, margin: "-18% 0px" });
 
   return (
-    <section className="relative overflow-hidden pb-6 pt-14 sm:pt-16 lg:pt-12">
+    <section className="relative overflow-hidden pb-6">
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
         <div className="absolute left-1/2 top-0 h-80 w-80 -translate-x-1/2 rounded-full bg-[var(--gold)]/10 blur-[150px]" />
         <div className="absolute bottom-0 right-0 h-72 w-72 rounded-full bg-[var(--gold)]/8 blur-[120px]" />
@@ -140,7 +263,7 @@ export function PortfolioHero() {
       <div className="shell !mx-auto relative w-full max-w-[76rem]">
         <div className="mb-6 sm:mb-8">
           <div className="inline-block">
-            <span className="eyebrow text-[var(--gold)]">Professional Portfolio</span>
+            <span className="eyebrow text-[var(--gold)]">The Advocate</span>
             <div className="mt-3 h-px w-10 bg-[var(--gold)]/50" />
           </div>
         </div>

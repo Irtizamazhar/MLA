@@ -13,11 +13,11 @@ export default function ContactPage() {
       <CursorGlow />
       <SiteHeader />
 
-      <main id="main" className="relative overflow-hidden pb-16 pt-20 sm:pb-20 sm:pt-28 lg:pt-24">
+      <main id="main" className="relative overflow-hidden pb-16 pt-20 sm:pb-20 sm:pt-24 lg:pt-24">
         <section className="shell !mx-auto w-full max-w-[76rem]">
           <div className="mb-6 sm:mb-8">
             <div className="inline-block">
-              <span className="eyebrow text-[var(--gold)]">Contact</span>
+              <span className="eyebrow text-[var(--gold)]">The Brief</span>
               <div className="mt-3 h-px w-10 bg-[var(--gold)]/50" />
             </div>
           </div>
@@ -104,3 +104,5 @@ export default function ContactPage() {
     </>
   );
 }
+
+

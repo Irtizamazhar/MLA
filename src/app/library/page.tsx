@@ -20,7 +20,7 @@ export default async function LibraryPage() {
       <CursorGlow />
       <SiteHeader />
 
-      <main id="main" className="relative overflow-hidden pb-16 pt-14 sm:pb-20 sm:pt-16 lg:pt-12">
+      <main id="main" className="relative overflow-hidden pb-16 pt-20 sm:pb-20 sm:pt-24 lg:pt-24">
         <LibraryHero bookCount={books.length} />
         <LibraryCollections collections={collections} />
         <LibraryBooks books={books} />
@@ -63,3 +63,6 @@ export default async function LibraryPage() {
     </>
   );
 }
+
+
+
