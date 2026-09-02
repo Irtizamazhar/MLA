@@ -17,12 +17,6 @@ export function PortalModal({
   linkExpired?: boolean;
   onClose: () => void;
 }) {
-  const [tab, setTab] = useState<Tab>(initialTab);
-
-  useEffect(() => {
-    if (open) setTab(initialTab);
-  }, [open, initialTab]);
-
   // Close on Escape, and stop the page scrolling behind the modal.
   useEffect(() => {
     if (!open) return;
@@ -42,6 +36,24 @@ export function PortalModal({
   }, [open, onClose]);
 
   if (!open) return null;
+
+  // The panel mounts fresh on each open, and that is what puts the tab back to
+  // the one the caller asked for — no effect has to reach in and reset it.
+  return (
+    <PortalPanel initialTab={initialTab} linkExpired={linkExpired} onClose={onClose} />
+  );
+}
+
+function PortalPanel({
+  initialTab,
+  linkExpired,
+  onClose,
+}: {
+  initialTab: Tab;
+  linkExpired: boolean;
+  onClose: () => void;
+}) {
+  const [tab, setTab] = useState<Tab>(initialTab);
 
   const tabs: { id: Tab; label: string }[] = [
     { id: "signin", label: "Sign in" },

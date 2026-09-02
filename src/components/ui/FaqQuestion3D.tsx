@@ -31,18 +31,20 @@ const ORBITS = [
  * limit; this needs no portal and no download.
  */
 function Reflections() {
-  const { gl, scene } = useThree();
-  useEffect(() => {
+  const { gl } = useThree();
+
+  const target = useMemo(() => {
     const pmrem = new THREE.PMREMGenerator(gl);
-    const env = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-    scene.environment = env;
-    return () => {
-      scene.environment = null;
-      env.dispose();
-      pmrem.dispose();
-    };
-  }, [gl, scene]);
-  return null;
+    const built = pmrem.fromScene(new RoomEnvironment(), 0.04);
+    pmrem.dispose();
+    return built;
+  }, [gl]);
+
+  useEffect(() => () => target.dispose(), [target]);
+
+  // Attached rather than assigned onto the scene, so r3f owns both setting the
+  // map and putting the previous one back when this unmounts.
+  return <primitive object={target.texture} attach="environment" />;
 }
 
 /**

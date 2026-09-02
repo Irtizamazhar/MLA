@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 
 import { usePrefersReducedMotion } from "@/hooks/useMediaQuery";
@@ -23,15 +23,26 @@ export function Preloader() {
   const mounted = useMounted();
   const [open, setOpen] = useState(!hasShownSplashThisLoad);
 
+  /**
+   * Whether this mount is the one showing the curtain, decided once. Reading
+   * the module flag again inside the effect would not do: StrictMode invokes
+   * the effect twice, and by the second pass the flag it set on the first pass
+   * would say the curtain has already been shown, stranding it on screen for
+   * the whole of development.
+   */
+  const showsCurtain = useRef(open);
+
   useEffect(() => {
     if (!mounted) return;
-    if (hasShownSplashThisLoad) {
-      setOpen(false);
+
+    hasShownSplashThisLoad = true;
+
+    // A later mount (a client-side navigation) started closed, because the
+    // initial state read the same flag. Only the gate still has to open.
+    if (!showsCurtain.current) {
       introStore.markReady();
       return;
     }
-
-    hasShownSplashThisLoad = true;
 
     // Reduced motion still schedules rather than setting state inline, so the
     // curtain always leaves through the same code path.

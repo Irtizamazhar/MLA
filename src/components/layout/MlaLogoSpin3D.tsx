@@ -24,30 +24,39 @@ const SPIN_SPEED = 0.85; // radians per second
  * needs no portal and no download.
  */
 function Reflections() {
-  const { gl, scene } = useThree();
-  useEffect(() => {
+  const { gl } = useThree();
+
+  const target = useMemo(() => {
     // Bail out if the context is already gone (StrictMode remount, tab resume).
-    if (gl.getContext()?.isContextLost?.()) return;
+    if (gl.getContext()?.isContextLost?.()) return null;
 
     const pmrem = new THREE.PMREMGenerator(gl);
     const room = new RoomEnvironment();
-    const target = pmrem.fromScene(room, 0.04);
-    scene.environment = target.texture;
+    const built = pmrem.fromScene(room, 0.04);
 
-    return () => {
-      scene.environment = null;
-      target.dispose();
-      pmrem.dispose();
-      room.traverse((o) => {
-        const m = o as THREE.Mesh;
-        if (m.geometry) m.geometry.dispose();
-        if (Array.isArray(m.material)) m.material.forEach((x) => x.dispose());
-        else if (m.material) m.material.dispose();
-      });
-    };
-  }, [gl, scene]);
-  return null;
+    // The room is only needed while the map is being baked.
+    pmrem.dispose();
+    room.traverse((o) => {
+      const m = o as THREE.Mesh;
+      if (m.geometry) m.geometry.dispose();
+      if (Array.isArray(m.material)) m.material.forEach((x) => x.dispose());
+      else if (m.material) m.material.dispose();
+    });
+
+    return built;
+  }, [gl]);
+
+  useEffect(() => {
+    if (!target) return;
+    return () => target.dispose();
+  }, [target]);
+
+  // Attached rather than assigned onto the scene, so r3f owns both setting the
+  // map and putting the previous one back when this unmounts.
+  return target ? <primitive object={target.texture} attach="environment" /> : null;
 }
+
+const releaseTimers = new WeakMap<THREE.WebGLRenderer, number>();
 
 /**
  * Browsers cap how many live WebGL contexts a page may hold. The navbar
@@ -61,23 +70,29 @@ function Reflections() {
  * cases the remount cancels the pending release, so the context survives.
  * Without this, the second mount runs against a dead context and every shader
  * compile fails with GL_INVALID_OPERATION (1282).
+ *
+ * The pending release is parked in a map beside the renderer rather than on it,
+ * so nothing is ever written onto the object r3f handed us.
  */
 function ReleaseContext() {
   const { gl } = useThree();
   useEffect(() => {
-    const pending = (gl as unknown as { __releaseTimer?: number }).__releaseTimer;
-    if (pending) {
+    const pending = releaseTimers.get(gl);
+    if (pending !== undefined) {
       clearTimeout(pending);
-      (gl as unknown as { __releaseTimer?: number }).__releaseTimer = undefined;
+      releaseTimers.delete(gl);
     }
 
     return () => {
-      const timer = window.setTimeout(() => {
-        if (gl.getContext()?.isContextLost?.()) return;
-        gl.forceContextLoss();
-        gl.dispose();
-      }, 0);
-      (gl as unknown as { __releaseTimer?: number }).__releaseTimer = timer;
+      releaseTimers.set(
+        gl,
+        window.setTimeout(() => {
+          releaseTimers.delete(gl);
+          if (gl.getContext()?.isContextLost?.()) return;
+          gl.forceContextLoss();
+          gl.dispose();
+        }, 0),
+      );
     };
   }, [gl]);
   return null;

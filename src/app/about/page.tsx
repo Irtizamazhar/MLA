@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { FinalCTA } from "@/components/sections/FinalCTA";
@@ -62,11 +64,17 @@ export default function AboutPage() {
                 <div className="pointer-events-none absolute inset-3 rounded-[1.5rem] border border-[var(--gold)]/0" />
                 <div className="pointer-events-none absolute left-5 top-5 h-8 w-8 rounded-tl-[0.8rem] border-l border-t border-[var(--gold)]/0" />
                 <div className="pointer-events-none absolute bottom-5 right-5 h-8 w-8 rounded-br-[0.8rem] border-b border-r border-[var(--gold)]/0" />
-                <div className="group overflow-hidden rounded-[1.5rem]">
-                  <img
+                {/* The frame carries the ratio so the portrait can be filled,
+                    which is what lets next/image serve it at the size each
+                    breakpoint actually asks for. */}
+                <div className="group relative aspect-square overflow-hidden rounded-[1.5rem] sm:aspect-[4/5]">
+                  <Image
                     src="/personal-image.jpg"
                     alt="Mohsin Ali Abbasi, Advocate High Court, MLA Advocates"
-                    className="block aspect-square h-auto w-full object-cover object-[50%_10%] transition-transform duration-700 ease-out group-hover:scale-[1.06] group-hover:brightness-105 sm:aspect-[4/5] sm:object-[50%_12%] md:object-center will-change-transform motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                    fill
+                    priority
+                    sizes="(max-width: 640px) 7rem, (max-width: 1024px) 18rem, 19rem"
+                    className="object-cover object-[50%_10%] transition-transform duration-700 ease-out group-hover:scale-[1.06] group-hover:brightness-105 sm:object-[50%_12%] md:object-center will-change-transform motion-reduce:transition-none motion-reduce:group-hover:scale-100"
                   />
                 </div>
               </div>
