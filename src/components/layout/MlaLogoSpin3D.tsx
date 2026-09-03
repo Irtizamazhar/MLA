@@ -89,7 +89,7 @@ function ReleaseContext() {
         window.setTimeout(() => {
           releaseTimers.delete(gl);
           if (gl.getContext()?.isContextLost?.()) return;
-          gl.forceContextLoss();
+          // gl.forceContextLoss(); // Chrome blocks the page after repeated dev reloads; dispose alone is enough
           gl.dispose();
         }, 0),
       );

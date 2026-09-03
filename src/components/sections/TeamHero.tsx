@@ -1,15 +1,12 @@
 "use client";
 
 import { TEAM_INTRO } from "@/lib/team";
-import { SectionVisual } from "@/components/three/SectionVisual";
 import { AnimatedText } from "@/components/ui/AnimatedText";
+import { TeamMark } from "@/components/ui/TeamMark";
 import { GoldDust } from "@/components/ui/GoldDust";
-import { OrbitalRings } from "@/components/ui/OrbitalRings";
 import { Reveal } from "@/components/ui/Reveal";
 
 export function TeamHero({ published }: { published: number }) {
-
-
   return (
     <section className="relative overflow-hidden pb-6">
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
@@ -17,15 +14,9 @@ export function TeamHero({ published }: { published: number }) {
         <div className="absolute bottom-0 right-0 h-72 w-72 rounded-full bg-[var(--gold)]/8 blur-[120px]" />
       </div>
 
-      <SectionVisual
-        scene="why"
-        className="pointer-events-none absolute -right-24 top-0 hidden h-[30rem] w-[30rem] opacity-30 lg:block"
-        fallback={
-          <div className="grid h-full w-full place-items-center opacity-55">
-            <OrbitalRings size={400} />
-          </div>
-        }
-      />
+      {/* Set back behind the copy: depth, not a second focal point. */}
+      <TeamMark className="pointer-events-none absolute -right-6 top-6 hidden h-[22rem] w-[22rem] opacity-90 lg:block xl:-right-2 xl:h-[26rem] xl:w-[26rem]" />
+
       <GoldDust density={0.6} />
 
       <div className="shell !mx-auto relative w-full max-w-[76rem]">
@@ -65,6 +56,3 @@ export function TeamHero({ published }: { published: number }) {
     </section>
   );
 }
-
-
-
