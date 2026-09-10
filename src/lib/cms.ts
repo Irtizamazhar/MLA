@@ -1,4 +1,4 @@
-import { unstable_cache } from "next/cache";
+import { unstable_cache, unstable_noStore } from "next/cache";
 
 import { db } from "@/lib/db";
 import type { NavItem, PracticeArea, Stat, Value } from "@/lib/content";
@@ -150,7 +150,8 @@ export const getLibraryCollections = cached<LibraryCollection[]>(
   },
 );
 
-export const getBooks = cached<Book[]>("books", TAGS.books, async () => {
+export async function getBooks(): Promise<Book[]> {
+  unstable_noStore();
   const rows = await db.book.findMany({ orderBy: { sort: "asc" } });
   return rows.map((row) => ({
     id: row.id,
@@ -160,8 +161,9 @@ export const getBooks = cached<Book[]>("books", TAGS.books, async () => {
     year: row.year,
     edition: row.edition,
     description: row.description,
+    pdfUrl: row.pdfUrl ?? undefined,
   }));
-});
+}
 
 export const getTeamMembers = cached<TeamMember[]>("team-members", TAGS.team, async () => {
   const rows = await db.teamMember.findMany({ orderBy: { sort: "asc" } });
@@ -188,7 +190,7 @@ export const getGalleryItems = cached<GalleryItem[]>("gallery-items", TAGS.galle
     category: row.category as GalleryCategory,
     date: row.date,
     shape: row.shape as GalleryShape,
-    image: row.image ?? undefined,
+    image: validPublicImage(row.image),
   }));
 });
 
@@ -217,4 +219,10 @@ function splitLines(value: string): string[] {
     .split("\n")
     .map((line) => line.trim())
     .filter(Boolean);
+}
+
+function validPublicImage(value: string | null): string | undefined {
+  if (!value) return undefined;
+  const image = value.trim();
+  return image.startsWith("/") && !image.startsWith("//") ? image : undefined;
 }

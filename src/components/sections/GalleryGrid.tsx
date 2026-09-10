@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { ArrowLeft, ArrowRight, Expand, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, X } from "lucide-react";
 
 import {
   GALLERY_CATEGORIES,
@@ -15,6 +15,23 @@ import { CardLayer, TiltCard } from "@/components/ui/TiltCard";
 import { cn } from "@/lib/utils";
 
 type Filter = GalleryCategory | "All";
+
+function GalleryLoader() {
+  return (
+    <span
+      aria-hidden
+      className="relative block h-6 w-6 animate-[spin_1.2s_linear_infinite] rounded-full shadow-[0_0_8px_#C8A44D,0_0_18px_rgba(255,210,90,0.85)] [will-change:transform]"
+      style={{
+        background:
+          "conic-gradient(from 218deg, transparent 0deg 28deg, #C8A44D 28deg 36deg, transparent 36deg 44deg, #C8A44D 44deg 52deg, transparent 52deg 60deg, #C8A44D 60deg 68deg, transparent 68deg 76deg, #C8A44D 76deg 84deg, transparent 84deg 92deg, #FFF1A8 92deg 142deg, #C8A44D 142deg 218deg)",
+        mask: "radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3px))",
+        WebkitMask: "radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3px))",
+      }}
+    >
+      <span className="absolute inset-[6px] rounded-full border border-[var(--gold)]/90 shadow-[inset_0_0_5px_rgba(255,241,168,0.7)]" />
+    </span>
+  );
+}
 
 /** Spans that give the wall rhythm; the grid packs densely so none leave a hole. */
 const SPANS: Record<GalleryItem["shape"], string> = {
@@ -29,11 +46,14 @@ const SPANS: Record<GalleryItem["shape"], string> = {
  * a wall of numbered plates reads as a collection still being printed.
  */
 function Plate({ item, index }: { item: GalleryItem; index: number }) {
+  const image = item.image?.trim();
+  const hasValidImage = Boolean(image?.startsWith("/") && !image.startsWith("//"));
+
   return (
     <div className="absolute inset-0 overflow-hidden rounded-xl border border-line">
-      {item.image ? (
+      {hasValidImage ? (
         <Image
-          src={item.image}
+          src={image as string}
           alt={item.title}
           fill
           sizes="(max-width: 768px) 50vw, (max-width: 1024px) 33vw, 25vw"
@@ -114,13 +134,16 @@ function Lightbox({
 
   return (
     <div
-      className="fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto bg-black/85 px-4 py-10 backdrop-blur-sm"
+      className="fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto bg-black/85 px-3 py-5 backdrop-blur-sm sm:px-5 sm:py-8"
       role="dialog"
       aria-modal="true"
       aria-label={item.title}
       onClick={onClose}
     >
-      <div className="relative w-full max-w-[54rem]" onClick={(e) => e.stopPropagation()}>
+      <div
+        className="relative max-h-[calc(100dvh-2.5rem)] w-[92vw] max-w-[44rem] overflow-y-auto sm:max-h-[calc(100dvh-4rem)]"
+        onClick={(e) => e.stopPropagation()}
+      >
         <button
           type="button"
           onClick={onClose}
@@ -131,7 +154,7 @@ function Lightbox({
         </button>
 
         <div className="overflow-hidden rounded-2xl border border-line bg-[var(--bg-elev)]">
-          <div className="relative aspect-[16/10] w-full">
+          <div className="relative aspect-[16/10] max-h-[46vh] w-full">
             <Plate item={item} index={index} />
           </div>
 
@@ -264,7 +287,7 @@ export function GalleryGrid({ plates }: { plates: GalleryItem[] }) {
                   as="span"
                   className="absolute right-4 top-4 grid h-8 w-8 place-items-center rounded-full border border-[var(--gold)]/45 bg-[var(--bg-deep)]/80 text-[var(--gold)] opacity-0 backdrop-blur-sm transition-opacity duration-500 group-hover:opacity-100 sm:right-5 sm:top-5"
                 >
-                  <Expand size={14} strokeWidth={1.5} aria-hidden />
+                  <GalleryLoader />
                 </CardLayer>
               </button>
             </TiltCard>

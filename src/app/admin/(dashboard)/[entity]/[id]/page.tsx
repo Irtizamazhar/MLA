@@ -66,7 +66,9 @@ function FieldControl({
         {!field.required && <span className="ml-2 normal-case tracking-normal">optional</span>}
       </span>
 
-      {field.type === "textarea" ? (
+      {field.type === "file" ? (
+        <input name={field.name} type="file" accept="application/pdf,.pdf" className={INPUT} />
+      ) : field.type === "textarea" ? (
         <textarea name={field.name} rows={5} defaultValue={value} className={INPUT} />
       ) : field.type === "select" ? (
         <select name={field.name} defaultValue={value} className={INPUT}>

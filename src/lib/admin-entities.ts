@@ -12,7 +12,7 @@ import { TAGS, type CmsTag } from "@/lib/cms";
  * later is a line in this file, not a new page.
  */
 
-export type FieldType = "text" | "textarea" | "number" | "boolean" | "select";
+export type FieldType = "text" | "textarea" | "number" | "boolean" | "select" | "file";
 
 export type Field = {
   name: string;
@@ -79,6 +79,12 @@ export const ENTITIES: Record<EntitySlug, EntityConfig> = {
       { name: "year", label: "Year", type: "number", required: true },
       { name: "edition", label: "Edition", type: "text", required: true },
       { name: "description", label: "Description", type: "textarea", required: true },
+      {
+        name: "pdfUrl",
+        label: "Book PDF",
+        type: "file",
+        help: "Choose this book's PDF file. PDF upload will be connected in the next step.",
+      },
       SORT_FIELD,
     ],
   },

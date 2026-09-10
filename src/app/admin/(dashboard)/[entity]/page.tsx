@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
+import { SelectableEntityList } from "@/components/admin/SelectableEntityList";
 import { ENTITIES, isEntitySlug, listRows } from "@/lib/admin-entities";
 
 function display(value: unknown): string {
@@ -50,6 +51,14 @@ export default async function EntityListPage({
         <p className="mt-8 text-[0.85rem] text-muted">
           Nothing here yet. Add the first one to see it on the site.
         </p>
+      ) : entity === "books" ? (
+        <SelectableEntityList
+          rows={rows.map((row) => ({
+            id: row.id,
+            title: display(row[config.titleField]),
+            meta: config.metaFields?.map((field) => display(row[field])).join(" · ") ?? "",
+          }))}
+        />
       ) : (
         <ul className="mt-7 divide-y divide-[var(--line)] border-y border-line">
           {rows.map((row) => (

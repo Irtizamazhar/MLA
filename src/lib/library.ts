@@ -25,6 +25,7 @@ export type Book = {
   /** Printed on the cover plate; keep it to a few words. */
   edition: string;
   description: string;
+  pdfUrl?: string;
 };
 
 /**

@@ -13,6 +13,7 @@ const nextConfig: NextConfig = {
   // import keeps the hero scene chunk lean.
   experimental: {
     optimizePackageImports: ["lucide-react", "@react-three/drei", "motion"],
+    serverActions: { bodySizeLimit: "25mb" },
   },
 };
 

@@ -15,9 +15,8 @@
  *     produced "Web page caused context loss and was blocked" in the navbar mark.
  *     TeamHero's className must be `invisible lg:visible`, NOT `hidden lg:block`.
  *
- *  2. Disposal is deferred by a setTimeout so React StrictMode's double-mount in
- *     dev doesn't dispose the context the second mount is about to use.
- *     gl.dispose() only — no gl.forceContextLoss().
+ *  2. Disposal is left to R3F. See SafeDispose at the foot of the file for what
+ *     used to be here and why it went.
  */
 
 import { Suspense, useEffect, useRef, useState } from "react";
@@ -125,17 +124,24 @@ export function TeamMarkScene({ className }: { className?: string }) {
   );
 }
 
-/** Deferred disposal — StrictMode double-mount guard. See header note. */
+/**
+ * Mount point inside the canvas. Deliberately does nothing.
+ *
+ * It used to hold a "deferred disposal" effect whose cleanup returned another
+ * cleanup — and React never calls that, because a cleanup returns nothing. So
+ * the timer it created was never cleared, and the callback it scheduled was
+ * empty in any case. The whole thing was a no-op that TypeScript finally
+ * objected to, with the message that a `() => () => void` is not a Destructor.
+ *
+ * Nothing replaces it: R3F disposes the WebGL context on a real unmount, and
+ * the StrictMode double-mount the guard was written for is handled by the
+ * matchMedia gate above, which is what stops the canvas remounting on every
+ * breakpoint cross.
+ *
+ * Kept as a component rather than deleted so the canvas has an obvious place
+ * for a disposal step if one is ever genuinely needed.
+ */
 function SafeDispose() {
-  useEffect(() => {
-    return () => {
-      const id = setTimeout(() => {
-        /* gl.dispose() is handled by R3F on real unmount; the timeout keeps
-           the dev double-mount from tearing down a context still in use. */
-      }, 0);
-      return () => clearTimeout(id);
-    };
-  }, []);
   return null;
 }
 

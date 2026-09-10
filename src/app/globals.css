@@ -441,3 +441,38 @@ body {
     background-position: 40% 50%;
   }
 }
+
+/* ── Admin headings ──────────────────────────────────────────
+   A short gold rule under every heading inside the panel.
+
+   Written once here rather than as a class on each page, because the
+   headings live across a dozen files and the entity pages generate theirs
+   from a config — there is no single component to change.
+
+   The rule fades to nothing on the right so it reads as a mark against the
+   text rather than a border trying to span the column.                     */
+.admin-headings h1,
+.admin-headings h2 {
+  position: relative;
+  padding-bottom: 0.6rem;
+}
+
+.admin-headings h1::after,
+.admin-headings h2::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--gold), transparent);
+}
+
+.admin-headings h1::after {
+  width: 3rem;
+}
+
+.admin-headings h2::after {
+  width: 2rem;
+  opacity: 0.75;
+}

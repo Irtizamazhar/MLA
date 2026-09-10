@@ -153,6 +153,7 @@ model Book {
   year        Int
   edition     String
   description String @db.Text
+  pdfUrl      String?
   sort        Int
 
   @@index([sort])

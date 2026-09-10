@@ -11,6 +11,8 @@ import { CursorGlow } from "@/components/ui/CursorGlow";
 import { OrbitalRings } from "@/components/ui/OrbitalRings";
 import { ScrollProgress } from "@/components/ui/ScrollProgress";
 
+export const dynamic = "force-dynamic";
+
 export default async function LibraryPage() {
   const [books, collections] = await Promise.all([getBooks(), getLibraryCollections()]);
 

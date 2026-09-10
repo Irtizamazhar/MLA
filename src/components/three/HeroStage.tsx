@@ -3,7 +3,7 @@
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
 import { motion } from "motion/react";
-import { useTheme } from "next-themes";
+import { useTheme } from "@/components/providers/ThemeProvider";
 
 import { useIsCompact, usePrefersReducedMotion } from "@/hooks/useMediaQuery";
 import { useMounted } from "@/hooks/useMounted";
